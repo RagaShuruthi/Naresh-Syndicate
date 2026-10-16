@@ -67,15 +67,6 @@ export default function AboutSection({ onContactClick }) {
                 }}
               />
             </div>
-            <div style={{ marginTop: '1.25rem', padding: '1rem', backgroundColor: 'var(--bg-main)', border: '1px solid var(--border-light)', borderRadius: 'var(--radius-sm)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div>
-                <p style={{ fontWeight: 700, color: 'var(--primary-navy)', fontSize: '0.9rem' }}>Visit Our Showroom & Demo Unit</p>
-                <p style={{ fontSize: '0.8rem' }}>{COMPANY_INFO.address}</p>
-              </div>
-              <button className="btn btn-secondary" style={{ padding: '0.4rem 0.85rem', fontSize: '0.8rem' }} onClick={onContactClick}>
-                Get Directions
-              </button>
-            </div>
           </div>
         </div>
       </div>

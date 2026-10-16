@@ -105,7 +105,17 @@ export default function Footer({ onNavigate }) {
               <MapPin size={18} color="#38BDF8" style={{ flexShrink: 0, marginTop: '2px' }} />
               <div>
                 <strong>Location:</strong>
-                <p style={{ color: '#CBD5E1', fontSize: '0.85rem' }}>{COMPANY_INFO.address}</p>
+                <p>
+                  <a 
+                    href="https://www.google.com/maps/search/?api=1&query=Naresh+%26+Naresh+Syndicate+Near+Usha+Theatre+Tirupur" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    style={{ color: '#CBD5E1' }}
+                    title="View in Google Maps"
+                  >
+                    {COMPANY_INFO.address} ↗
+                  </a>
+                </p>
               </div>
             </div>
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Send, MessageSquare, CheckCircle } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, MessageSquare, CheckCircle, Navigation, ExternalLink } from 'lucide-react';
 import { COMPANY_INFO, PRODUCTS } from '../data/products';
 
 export default function EnquiryCta({ preselectedProduct }) {
@@ -76,14 +76,30 @@ export default function EnquiryCta({ preselectedProduct }) {
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                  <div style={{ width: '40px', height: '40px', borderRadius: 'var(--radius-sm)', backgroundColor: 'rgba(255, 255, 255, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <MapPin size={20} color="#93C5FD" />
+                <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                    <div style={{ width: '40px', height: '40px', borderRadius: 'var(--radius-sm)', backgroundColor: 'rgba(255, 255, 255, 0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                      <MapPin size={20} color="#93C5FD" />
+                    </div>
+                    <div>
+                      <p style={{ color: '#94A3B8', fontSize: '0.8rem', textTransform: 'uppercase' }}>Showroom & Warehouse</p>
+                      <p style={{ color: '#FFFFFF', fontWeight: 600 }}>{COMPANY_INFO.address}</p>
+                    </div>
                   </div>
-                  <div>
-                    <p style={{ color: '#94A3B8', fontSize: '0.8rem', textTransform: 'uppercase' }}>Showroom & Warehouse</p>
-                    <p style={{ color: '#FFFFFF', fontWeight: 600 }}>{COMPANY_INFO.address}</p>
-                  </div>
+
+                  <a 
+                    href="https://www.google.com/maps/search/?api=1&query=Naresh+%26+Naresh+Syndicate+Near+Usha+Theatre+Tirupur"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline-white"
+                    style={{ padding: '0.45rem 0.95rem', fontSize: '0.825rem', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', borderRadius: 'var(--radius-sm)' }}
+                    id="getDirectionsBtn"
+                    title="Open showroom location in Google Maps"
+                  >
+                    <Navigation size={14} />
+                    <span>Get Directions</span>
+                    <ExternalLink size={13} />
+                  </a>
                 </div>
               </div>
 
