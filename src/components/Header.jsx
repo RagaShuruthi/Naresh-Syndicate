@@ -20,29 +20,6 @@ export default function Header({ currentSection = 'home', onNavigate }) {
 
   return (
     <header className="site-header" id="siteHeader">
-      {/* Top Info Bar */}
-      <div className="top-bar">
-        <div className="container top-bar-inner">
-          <ul className="top-contact-list">
-            <li className="top-contact-item">
-              <MapPin size={14} className="text-accent" />
-              <span>{COMPANY_INFO.address}</span>
-            </li>
-            <li className="top-contact-item">
-              <Phone size={14} className="text-accent" />
-              <a href={`tel:${COMPANY_INFO.phone}`}>{COMPANY_INFO.phone}</a>
-            </li>
-            <li className="top-contact-item">
-              <Mail size={14} className="text-accent" />
-              <a href={`mailto:${COMPANY_INFO.email}`}>{COMPANY_INFO.email}</a>
-            </li>
-          </ul>
-          <div className="top-badge">
-            Garment Machinery Specialists • Tirupur Hub
-          </div>
-        </div>
-      </div>
-
       {/* Main Navigation */}
       <div className="main-nav-bar">
         <div className="container main-nav-inner">

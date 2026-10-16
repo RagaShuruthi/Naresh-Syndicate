@@ -3,58 +3,16 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--bg-main);
-  box-shadow: var(--shadow-sm);
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px -2px rgba(16, 42, 67, 0.06);
+  border-bottom: 1px solid var(--border-light);
   transition: all var(--transition-fast);
-}
-
-/* Top Utility Bar */
-.top-bar {
-  background-color: var(--bg-navy-dark);
-  color: var(--text-white);
-  font-size: 0.8rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.top-bar-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.top-contact-list {
-  display: flex;
-  align-items: center;
-  gap: 1.75rem;
-  list-style: none;
-}
-
-.top-contact-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: #CBD5E1;
-}
-
-.top-contact-item a:hover {
-  color: var(--text-white);
-  text-decoration: underline;
-}
-
-.top-badge {
-  background-color: rgba(36, 87, 167, 0.4);
-  color: #93C5FD;
-  padding: 0.2rem 0.6rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.725rem;
-  font-weight: 600;
 }
 
 /* Main Navigation Bar */
 .main-nav-bar {
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--border-light);
+  padding: 0.95rem 0;
 }
 
 .main-nav-inner {
