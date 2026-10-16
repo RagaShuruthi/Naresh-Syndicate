@@ -4,7 +4,7 @@ import { COMPANY_INFO } from '../data/products';
 
 export default function AboutSection({ onContactClick }) {
   return (
-    <section className="section section-light" id="about">
+    <section className="section" id="about">
       <div className="container">
         <div className="about-grid">
           {/* Left Column: Authentic Company Profile */}

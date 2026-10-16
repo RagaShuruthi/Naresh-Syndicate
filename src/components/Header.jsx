@@ -57,6 +57,14 @@ export default function Header({ currentSection = 'home', onNavigate }) {
               </li>
               <li>
                 <button 
+                  className={`nav-link ${currentSection === 'about' ? 'active' : ''}`}
+                  onClick={() => handleNavClick('about')}
+                >
+                  About Us
+                </button>
+              </li>
+              <li>
+                <button 
                   className={`nav-link ${currentSection === 'categories' ? 'active' : ''}`}
                   onClick={() => handleNavClick('categories')}
                 >
@@ -69,14 +77,6 @@ export default function Header({ currentSection = 'home', onNavigate }) {
                   onClick={() => handleNavClick('products')}
                 >
                   Machines
-                </button>
-              </li>
-              <li>
-                <button 
-                  className={`nav-link ${currentSection === 'about' ? 'active' : ''}`}
-                  onClick={() => handleNavClick('about')}
-                >
-                  About Us
                 </button>
               </li>
               <li>
@@ -120,13 +120,13 @@ export default function Header({ currentSection = 'home', onNavigate }) {
             <a href="#home" onClick={(e) => { e.preventDefault(); handleNavClick('home'); }}>Home</a>
           </li>
           <li className="mobile-nav-item">
+            <a href="#about" onClick={(e) => { e.preventDefault(); handleNavClick('about'); }}>About Naresh Syndicate</a>
+          </li>
+          <li className="mobile-nav-item">
             <a href="#categories" onClick={(e) => { e.preventDefault(); handleNavClick('categories'); }}>Product Categories</a>
           </li>
           <li className="mobile-nav-item">
             <a href="#products" onClick={(e) => { e.preventDefault(); handleNavClick('products'); }}>Machinery Catalog</a>
-          </li>
-          <li className="mobile-nav-item">
-            <a href="#about" onClick={(e) => { e.preventDefault(); handleNavClick('about'); }}>About Naresh Syndicate</a>
           </li>
           <li className="mobile-nav-item">
             <a href="#contact" onClick={(e) => { e.preventDefault(); handleNavClick('contact'); }}>Contact & Location</a>

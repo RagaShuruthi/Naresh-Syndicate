@@ -56,6 +56,11 @@ export default function App() {
         {/* Brand & Manufacturer Logos Strip */}
         <BrandShowcase />
 
+        {/* Company Background & Tirupur Location */}
+        <AboutSection 
+          onContactClick={() => handleNavigate('contact')}
+        />
+
         {/* 4 Core Machinery Divisions */}
         <Categories 
           onSelectCategory={handleSelectCategory} 
@@ -66,11 +71,6 @@ export default function App() {
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
           onSelectProduct={handleProductModalOpen}
-        />
-
-        {/* Company Background & Tirupur Location */}
-        <AboutSection 
-          onContactClick={() => handleNavigate('contact')}
         />
 
         {/* Working Commercial Quotation & Contact CTA */}
