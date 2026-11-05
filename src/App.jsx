@@ -1,95 +1,58 @@
 import React, { useState } from 'react';
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import ProductDetailModal from './components/ProductDetailModal';
-import Hero from './sections/Hero';
-import BrandShowcase from './sections/BrandShowcase';
-import Categories from './sections/Categories';
-import FeaturedProducts from './sections/FeaturedProducts';
-import AboutSection from './sections/AboutSection';
-import EnquiryCta from './sections/EnquiryCta';
+import HomePage from './pages/HomePage';
+import CataloguePage from './pages/CataloguePage';
+import MachineDetailPage from './pages/MachineDetailPage';
+import TrackingPage from './pages/TrackingPage';
+import AdminLoginPage from './pages/AdminLoginPage';
+import AdminDashboardPage from './pages/AdminDashboardPage';
+import ShowroomVisitModal from './components/ShowroomVisitModal';
 
-export default function App() {
-  const [currentSection, setCurrentSection] = useState('home');
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [activeModalProduct, setActiveModalProduct] = useState(null);
-  const [preselectedEnquiryProduct, setPreselectedEnquiryProduct] = useState(null);
-
-  const handleNavigate = (sectionId) => {
-    setCurrentSection(sectionId);
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleSelectCategory = (categoryId) => {
-    setSelectedCategory(categoryId);
-    handleNavigate('products');
-  };
-
-  const handleProductModalOpen = (product) => {
-    setActiveModalProduct(product);
-  };
-
-  const handleProductEnquire = (product) => {
-    setPreselectedEnquiryProduct(product);
-    handleNavigate('contact');
-  };
+function AppLayout() {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith('/admin');
+  const [globalVisitModalOpen, setGlobalVisitModalOpen] = useState(false);
 
   return (
     <div className="app-container">
-      {/* Sticky Industrial Header with Verified Logo & Top Contact */}
-      <Header 
-        currentSection={currentSection} 
-        onNavigate={handleNavigate} 
-      />
+      {/* Show public header on non-admin routes */}
+      {!isAdminRoute && (
+        <Header onOpenShowroomModal={() => setGlobalVisitModalOpen(true)} />
+      )}
 
-      {/* Main Content Sections */}
+      {/* Main Content View */}
       <main>
-        {/* Hero Section with Live Banner Slider */}
-        <Hero 
-          onExploreClick={() => handleNavigate('products')} 
-          onContactClick={() => handleNavigate('contact')} 
-        />
-
-        {/* Brand & Manufacturer Logos Strip */}
-        <BrandShowcase />
-
-        {/* Company Background & Tirupur Location */}
-        <AboutSection 
-          onContactClick={() => handleNavigate('contact')}
-        />
-
-        {/* 4 Core Machinery Divisions */}
-        <Categories 
-          onSelectCategory={handleSelectCategory} 
-        />
-
-        {/* Catalog of 14 Real Sewing & Garment Machines with Filtering */}
-        <FeaturedProducts 
-          selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
-          onSelectProduct={handleProductModalOpen}
-        />
-
-        {/* Working Commercial Quotation & Contact CTA */}
-        <EnquiryCta 
-          preselectedProduct={preselectedEnquiryProduct} 
-        />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/catalogue" element={<CataloguePage />} />
+          <Route path="/machines" element={<CataloguePage />} />
+          <Route path="/machines/:slug" element={<MachineDetailPage />} />
+          <Route path="/track" element={<TrackingPage />} />
+          <Route path="/admin/login" element={<AdminLoginPage />} />
+          <Route path="/admin" element={<AdminDashboardPage />} />
+          <Route path="/admin/*" element={<AdminDashboardPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
-      {/* Professional Industrial Footer */}
-      <Footer 
-        onNavigate={handleNavigate} 
-      />
+      {/* Show public footer on non-admin routes */}
+      {!isAdminRoute && <Footer />}
 
-      {/* Quick Specs & Quotation Modal */}
-      <ProductDetailModal 
-        product={activeModalProduct} 
-        onClose={() => setActiveModalProduct(null)}
-        onEnquire={handleProductEnquire}
+      {/* Global Quick Visit Modal for header CTA */}
+      <ShowroomVisitModal 
+        isOpen={globalVisitModalOpen} 
+        onClose={() => setGlobalVisitModalOpen(false)} 
       />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppLayout />
+    </BrowserRouter>
   );
 }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Phone, Mail, MapPin, Send, MessageSquare, CheckCircle, Navigation, ExternalLink } from 'lucide-react';
 import { COMPANY_INFO, PRODUCTS } from '../data/products';
+import Reveal from '../components/Reveal';
 
 export default function EnquiryCta({ preselectedProduct }) {
   const [formData, setFormData] = useState({
@@ -28,7 +29,8 @@ export default function EnquiryCta({ preselectedProduct }) {
         <div className="enquiry-cta-section">
           <div className="container enquiry-cta-grid">
             {/* Left Info */}
-            <div>
+            <Reveal direction="left" duration={700}>
+              <div>
               <span style={{ 
                 display: 'inline-block', 
                 padding: '0.3rem 0.75rem', 
@@ -115,9 +117,11 @@ export default function EnquiryCta({ preselectedProduct }) {
                 <span>Chat Instantly on WhatsApp</span>
               </a>
             </div>
+            </Reveal>
 
             {/* Right: Interactive Form */}
-            <div className="enquiry-card-inner">
+            <Reveal direction="right" delay={150} duration={700}>
+              <div className="enquiry-card-inner">
               {submitted ? (
                 <div style={{ textAlign: 'center', padding: '2rem 1rem' }}>
                   <CheckCircle size={56} color="#16A34A" style={{ margin: '0 auto 1rem auto' }} />
@@ -218,6 +222,7 @@ export default function EnquiryCta({ preselectedProduct }) {
                 </form>
               )}
             </div>
+            </Reveal>
           </div>
         </div>
       </div>

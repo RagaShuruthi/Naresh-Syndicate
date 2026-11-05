@@ -1,19 +1,9 @@
 import React from 'react';
-import { Phone, Mail, MapPin, Clock, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Phone, Mail, MapPin, Clock, ShieldCheck, ArrowRight } from 'lucide-react';
 import { COMPANY_INFO, PRODUCT_CATEGORIES } from '../data/products';
 
-export default function Footer({ onNavigate }) {
-  const handleNavClick = (sectionId) => {
-    if (onNavigate) {
-      onNavigate(sectionId);
-    } else {
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  };
-
+export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
@@ -54,29 +44,16 @@ export default function Footer({ onNavigate }) {
             <h4 className="footer-col-title">Navigation</h4>
             <ul className="footer-link-list">
               <li>
-                <a href="#home" onClick={(e) => { e.preventDefault(); handleNavClick('home'); }}>
-                  Home Overview
-                </a>
+                <Link to="/">Home Overview</Link>
               </li>
               <li>
-                <a href="#categories" onClick={(e) => { e.preventDefault(); handleNavClick('categories'); }}>
-                  Machinery Categories
-                </a>
+                <Link to="/catalogue">Full Machinery Catalogue</Link>
               </li>
               <li>
-                <a href="#products" onClick={(e) => { e.preventDefault(); handleNavClick('products'); }}>
-                  Browse All 14+ Machines
-                </a>
+                <Link to="/track">Track Booking & Visits</Link>
               </li>
               <li>
-                <a href="#about" onClick={(e) => { e.preventDefault(); handleNavClick('about'); }}>
-                  Company Background
-                </a>
-              </li>
-              <li>
-                <a href="#contact" onClick={(e) => { e.preventDefault(); handleNavClick('contact'); }}>
-                  Request Quotation
-                </a>
+                <Link to="/admin">Admin Management Portal</Link>
               </li>
             </ul>
           </div>
@@ -87,13 +64,12 @@ export default function Footer({ onNavigate }) {
             <ul className="footer-link-list">
               {PRODUCT_CATEGORIES.map(cat => (
                 <li key={cat.id}>
-                  <a href="#products" onClick={(e) => { e.preventDefault(); handleNavClick('products'); }}>
+                  <Link to={`/catalogue?category=${cat.id}`}>
                     {cat.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
-              <li><a href="#products" onClick={(e) => { e.preventDefault(); handleNavClick('products'); }}>Spare Parts & Needles</a></li>
-              <li><a href="#about" onClick={(e) => { e.preventDefault(); handleNavClick('about'); }}>On-Site Technician Support</a></li>
+              <li><Link to="/catalogue">Genuine Spare Parts</Link></li>
             </ul>
           </div>
 
@@ -151,7 +127,7 @@ export default function Footer({ onNavigate }) {
             © {new Date().getFullYear()} {COMPANY_INFO.name}. All Rights Reserved. Tirupur, Tamil Nadu.
           </p>
           <p style={{ fontSize: '0.825rem', color: '#64748B' }}>
-            Modernized Industrial Redesign • React + Vite Architecture
+            B2B Garment Machinery Catalogue & Appointment Management
           </p>
         </div>
       </div>
