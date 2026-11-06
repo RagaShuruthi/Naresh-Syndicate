@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Phone, Mail, MapPin, Menu, X, ArrowRight, Calendar, Search, ShieldCheck } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { COMPANY_INFO } from '../data/products';
 import '../styles/header.css';
 
@@ -40,42 +40,6 @@ export default function Header({ onOpenShowroomModal }) {
 
   return (
     <header className={`site-header ${isScrolled ? 'scrolled' : ''}`} id="siteHeader">
-      {/* Top Industrial Bar */}
-      <div style={{
-        backgroundColor: '#0F172A',
-        color: '#94A3B8',
-        fontSize: '0.8rem',
-        padding: '0.4rem 0',
-        borderBottom: '1px solid rgba(255,255,255,0.08)'
-      }}>
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-              <MapPin size={13} color="var(--accent-gold)" />
-              {COMPANY_INFO.address}
-            </span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-              <Phone size={13} color="var(--accent-gold)" />
-              {COMPANY_INFO.phone}
-            </span>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <Link to="/track" style={{ color: '#E2E8F0', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontWeight: 600 }}>
-              <Search size={12} color="var(--accent-gold)" />
-              <span>Track Reference</span>
-            </Link>
-
-            <span style={{ color: '#475569' }}>|</span>
-
-            <Link to="/admin" style={{ color: 'var(--accent-gold)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontWeight: 600 }}>
-              <ShieldCheck size={13} />
-              <span>Admin Portal</span>
-            </Link>
-          </div>
-        </div>
-      </div>
-
       {/* Main Navigation Bar */}
       <div className="main-nav-bar">
         <div className="container main-nav-inner">
@@ -189,7 +153,7 @@ export default function Header({ onOpenShowroomModal }) {
           <li className="mobile-nav-item">
             <button 
               className="btn btn-primary" 
-              style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem' }}
+              style={{ width: '100%', justifyContent: 'center', marginTop: '0.75rem' }}
               onClick={() => {
                 setMobileMenuOpen(false);
                 if (onOpenShowroomModal) onOpenShowroomModal();
@@ -200,20 +164,12 @@ export default function Header({ onOpenShowroomModal }) {
               <ArrowRight size={16} />
             </button>
           </li>
-          <li className="mobile-nav-item" style={{ borderTop: '1px solid var(--border-medium)', marginTop: '0.5rem', paddingTop: '0.5rem' }}>
-            <Link to="/track" onClick={() => setMobileMenuOpen(false)}>Track Request</Link>
-          </li>
-          <li className="mobile-nav-item">
-            <Link to="/admin" onClick={() => setMobileMenuOpen(false)} style={{ color: 'var(--accent-gold)' }}>
-              ★ Admin Portal
-            </Link>
-          </li>
         </ul>
 
         <div className="mobile-contact-block">
-          <p><strong>Call Us:</strong> {COMPANY_INFO.phone}</p>
+          <p><strong>Phone:</strong> {COMPANY_INFO.phone}</p>
           <p><strong>Email:</strong> {COMPANY_INFO.email}</p>
-          <p><strong>Address:</strong> {COMPANY_INFO.address}</p>
+          <p><strong>Location:</strong> {COMPANY_INFO.address}</p>
         </div>
       </div>
     </header>
