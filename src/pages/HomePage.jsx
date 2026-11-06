@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Hero from '../sections/Hero';
+import CinematicTailoringHero from '../components/CinematicTailoringHero';
 import BrandShowcase from '../sections/BrandShowcase';
 import Categories from '../sections/Categories';
 import AboutSection from '../sections/AboutSection';
@@ -53,13 +53,10 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* 1. Hero Section with Live Banner Slider */}
-      <Hero 
+      {/* 1. Cinematic Industrial Tailoring Machine Header Animation */}
+      <CinematicTailoringHero 
         onExploreClick={() => navigate('/catalogue')} 
-        onContactClick={() => {
-          const el = document.getElementById('contact');
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }} 
+        onScheduleVisitClick={() => setSelectedVisitMachine({ id: 'general', name: 'General Showroom Tour' })}
       />
 
       {/* 2. Brand & Manufacturer Logos Strip */}

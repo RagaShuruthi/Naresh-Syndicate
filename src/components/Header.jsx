@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Phone, Mail, MapPin, Menu, X, ArrowRight, Calendar, Search, ShieldCheck } from 'lucide-react';
 import { COMPANY_INFO } from '../data/products';
@@ -6,8 +6,18 @@ import '../styles/header.css';
 
 export default function Header({ onOpenShowroomModal }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const handleNavClick = (target) => {
     setMobileMenuOpen(false);
@@ -29,7 +39,7 @@ export default function Header({ onOpenShowroomModal }) {
   };
 
   return (
-    <header className="site-header" id="siteHeader">
+    <header className={`site-header ${isScrolled ? 'scrolled' : ''}`} id="siteHeader">
       {/* Top Industrial Bar */}
       <div style={{
         backgroundColor: '#0F172A',
@@ -69,7 +79,7 @@ export default function Header({ onOpenShowroomModal }) {
       {/* Main Navigation Bar */}
       <div className="main-nav-bar">
         <div className="container main-nav-inner">
-          {/* Logo */}
+          {/* Logo with Exact Branding: NARESH SYNDICATES */}
           <Link 
             to="/" 
             className="brand-logo-link"
@@ -77,19 +87,19 @@ export default function Header({ onOpenShowroomModal }) {
           >
             <img 
               src="/assets/logo/company-logo.png" 
-              alt="Naresh & Naresh Syndicate Logo" 
+              alt="Naresh Syndicates Logo" 
               className="brand-logo-img"
               onError={(e) => {
                 e.target.style.display = 'none';
               }}
             />
             <div className="brand-text-block">
-              <span className="brand-title">NARESH & NARESH</span>
-              <span className="brand-subtitle">Syndicate Machinery</span>
+              <span className="brand-title">NARESH SYNDICATES</span>
+              <span className="brand-subtitle">Garment Machinery & Automation</span>
             </div>
           </Link>
 
-          {/* Desktop Nav */}
+          {/* Desktop Nav: Home, About Us, Machines, Services, Contact Us */}
           <nav aria-label="Main Navigation">
             <ul className="desktop-nav-menu">
               <li>
@@ -101,22 +111,6 @@ export default function Header({ onOpenShowroomModal }) {
                 </Link>
               </li>
               <li>
-                <Link 
-                  to="/catalogue" 
-                  className={`nav-link ${location.pathname === '/catalogue' ? 'active' : ''}`}
-                >
-                  Catalogue
-                </Link>
-              </li>
-              <li>
-                <button 
-                  className="nav-link"
-                  onClick={() => handleNavClick('/#process')}
-                >
-                  How It Works
-                </button>
-              </li>
-              <li>
                 <button 
                   className="nav-link"
                   onClick={() => handleNavClick('/#about')}
@@ -126,33 +120,40 @@ export default function Header({ onOpenShowroomModal }) {
               </li>
               <li>
                 <Link 
-                  to="/track" 
-                  className={`nav-link ${location.pathname === '/track' ? 'active' : ''}`}
+                  to="/catalogue" 
+                  className={`nav-link ${location.pathname === '/catalogue' ? 'active' : ''}`}
                 >
-                  Track Request
+                  Machines
                 </Link>
+              </li>
+              <li>
+                <button 
+                  className="nav-link"
+                  onClick={() => handleNavClick('/#process')}
+                >
+                  Services
+                </button>
               </li>
               <li>
                 <button 
                   className="nav-link"
                   onClick={() => handleNavClick('/#contact')}
                 >
-                  Contact
+                  Contact Us
                 </button>
               </li>
             </ul>
           </nav>
 
-          {/* Action Button & Mobile Toggle */}
+          {/* Action Button: Enquire Now & Mobile Menu Toggle */}
           <div className="header-actions">
             <button 
               className="btn btn-primary"
-              onClick={() => onOpenShowroomModal ? onOpenShowroomModal() : navigate('/catalogue')}
-              id="headerVisitBtn"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}
+              onClick={() => onOpenShowroomModal ? onOpenShowroomModal() : handleNavClick('/#contact')}
+              id="headerEnquireBtn"
             >
-              <Calendar size={15} />
-              <span>Schedule Visit</span>
+              <span>Enquire Now</span>
+              <ArrowRight size={15} />
             </button>
 
             <button 
@@ -174,21 +175,35 @@ export default function Header({ onOpenShowroomModal }) {
             <Link to="/" onClick={() => setMobileMenuOpen(false)}>Home</Link>
           </li>
           <li className="mobile-nav-item">
-            <Link to="/catalogue" onClick={() => setMobileMenuOpen(false)}>Machine Catalogue</Link>
+            <a href="#about" onClick={(e) => { e.preventDefault(); handleNavClick('/#about'); }}>About Us</a>
           </li>
           <li className="mobile-nav-item">
-            <Link to="/track" onClick={() => setMobileMenuOpen(false)}>Track Booking / Appointment</Link>
+            <Link to="/catalogue" onClick={() => setMobileMenuOpen(false)}>Machines</Link>
           </li>
           <li className="mobile-nav-item">
-            <a href="#process" onClick={(e) => { e.preventDefault(); handleNavClick('/#process'); }}>How It Works</a>
+            <a href="#process" onClick={(e) => { e.preventDefault(); handleNavClick('/#process'); }}>Services</a>
           </li>
           <li className="mobile-nav-item">
-            <a href="#about" onClick={(e) => { e.preventDefault(); handleNavClick('/#about'); }}>About Naresh Syndicate</a>
+            <a href="#contact" onClick={(e) => { e.preventDefault(); handleNavClick('/#contact'); }}>Contact Us</a>
           </li>
           <li className="mobile-nav-item">
-            <a href="#contact" onClick={(e) => { e.preventDefault(); handleNavClick('/#contact'); }}>Contact & Location</a>
+            <button 
+              className="btn btn-primary" 
+              style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem' }}
+              onClick={() => {
+                setMobileMenuOpen(false);
+                if (onOpenShowroomModal) onOpenShowroomModal();
+                else handleNavClick('/#contact');
+              }}
+            >
+              <span>Enquire Now</span>
+              <ArrowRight size={16} />
+            </button>
           </li>
           <li className="mobile-nav-item" style={{ borderTop: '1px solid var(--border-medium)', marginTop: '0.5rem', paddingTop: '0.5rem' }}>
+            <Link to="/track" onClick={() => setMobileMenuOpen(false)}>Track Request</Link>
+          </li>
+          <li className="mobile-nav-item">
             <Link to="/admin" onClick={() => setMobileMenuOpen(false)} style={{ color: 'var(--accent-gold)' }}>
               ★ Admin Portal
             </Link>
