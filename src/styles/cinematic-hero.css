@@ -1,32 +1,19 @@
 /* ==========================================================================
-   CLEAN, MINIMAL, PREMIUM CORPORATE HERO SECTION
-   NARESH SYNDICATES — 3D PUPPET SEWING MACHINE
+   CLEAN, MINIMAL, PREMIUM CORPORATE HERO WITH 3D PUPPET SEWING MACHINE
+   NARESH SYNDICATES
    ========================================================================== */
 
 .corporate-hero-section {
   position: relative;
   width: 100%;
-  background: radial-gradient(circle at 50% 15%, #F8FAFC 0%, #FFFFFF 75%);
+  background: #FFFFFF;
   color: #0F172A;
   overflow: hidden;
-  padding: 3.5rem 1.5rem 4.5rem;
+  padding: 3rem 1.5rem 3.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-}
-
-/* Subtle, clean ambient grid with high transparency */
-.corporate-hero-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: 
-    linear-gradient(rgba(15, 23, 42, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
-  background-size: 60px 60px;
-  pointer-events: none;
-  z-index: 0;
 }
 
 /* Hero Container */
@@ -52,8 +39,8 @@
    ========================================================================== */
 
 .hero-text-block {
-  max-width: 820px;
-  margin: 0 auto 2.25rem;
+  max-width: 840px;
+  margin: 0 auto 1.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -74,7 +61,7 @@
   padding: 0.4rem 1.15rem;
   border-radius: 999px;
   margin-bottom: 1.25rem;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
 }
 
 .hero-tagline-dot {
@@ -87,7 +74,7 @@
 
 /* 2. Large NARESH SYNDICATES heading */
 .hero-heading {
-  font-size: clamp(2.5rem, 6vw, 4.4rem);
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
   font-weight: 900;
   color: #0F172A;
   letter-spacing: -0.025em;
@@ -99,11 +86,11 @@
 
 /* 3. Short business description */
 .hero-description {
-  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
   color: #475569;
   line-height: 1.6;
   max-width: 680px;
-  margin: 0 auto 2rem;
+  margin: 0 auto 1.75rem;
   font-weight: 400;
 }
 
@@ -120,9 +107,9 @@
 .btn-hero-explore {
   background-color: #0F172A;
   color: #FFFFFF;
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 700;
-  padding: 0.95rem 2.25rem;
+  padding: 0.9rem 2.2rem;
   border-radius: 999px;
   border: 1px solid #0F172A;
   display: inline-flex;
@@ -130,7 +117,7 @@
   gap: 0.55rem;
   cursor: pointer;
   text-decoration: none;
-  box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.2);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -138,16 +125,16 @@
   background-color: #DC2626; /* Subtle red accent on hover */
   border-color: #DC2626;
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px -4px rgba(220, 38, 38, 0.35);
+  box-shadow: 0 12px 24px -4px rgba(220, 38, 38, 0.3);
 }
 
 /* 5. Schedule a Visit button (Secondary) */
 .btn-hero-visit {
   background-color: #FFFFFF;
   color: #0F172A;
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 700;
-  padding: 0.95rem 2.25rem;
+  padding: 0.9rem 2.2rem;
   border-radius: 999px;
   border: 1.5px solid #CBD5E1;
   display: inline-flex;
@@ -155,7 +142,7 @@
   gap: 0.55rem;
   cursor: pointer;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -163,75 +150,98 @@
   background-color: #F8FAFC;
   border-color: #0F172A;
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
 }
 
 /* ==========================================================================
-   3D PUPPET SEWING MACHINE STAGE
+   3D CARTOON PUPPET SEWING MACHINE STAGE
    Shows ONLY:
    - Upper machine head (with charming puppet movement)
-   - Needle (moving up and down)
+   - Needle mechanism (moving up & down continuously)
    - Thread spool (rotating)
    - Presser foot
    - Fabric (moving horizontally)
    ========================================================================== */
 
-.puppet-machine-wrapper {
+.puppet-stage-container {
   position: relative;
   width: 100%;
-  max-width: 920px;
-  margin: 1rem auto 0;
+  max-width: 900px;
+  margin: 1.5rem auto 0;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.puppet-machine-svg {
+/* Floating 3D Puppet Character Rig */
+.puppet-character-rig {
+  position: relative;
   width: 100%;
-  height: auto;
-  max-height: 380px;
-  display: block;
-  overflow: visible;
+  aspect-ratio: 1376 / 768;
+  max-height: 520px;
+  transform-origin: 50% 65%;
+  will-change: transform;
 }
 
-/* Stitching Embroidery styling */
-.puppet-stitch-path {
+/* High-fidelity 3D movie prop puppet character render */
+.puppet-render-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  filter: none;
+}
+
+/* Overlay Canvas / SVG Layer for Interactive 3D Animations */
+.puppet-interactive-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Stitching on the Fabric Ribbon */
+.puppet-fabric-ribbon {
+  will-change: transform;
+}
+
+.puppet-stitch-navy {
   fill: none;
-  stroke: #DC2626; /* Refined tailoring red embroidery stitch */
+  stroke: #0A192F; /* Elegant uppercase navy-blue typography */
   stroke-width: 3.2;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 4.5 2.5;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.15));
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
+  transition: stroke 0.3s ease;
 }
 
-.puppet-stitch-path.stitched {
-  stroke: #0F172A; /* Crisp deep navy lockstitch when completed */
-  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.2));
+.puppet-stitch-navy.completed {
+  stroke: #0F172A;
+  stroke-dashoffset: 0 !important;
+  filter: drop-shadow(0 1px 2px rgba(10, 25, 47, 0.25));
 }
 
-/* Soft 3D Puppet Shading */
-.puppet-fabric-shadow {
-  filter: drop-shadow(0 12px 28px rgba(15, 23, 42, 0.09));
+/* Needle Spark / Puncture Effect */
+.needle-puncture-spark {
+  transform-origin: center center;
+  pointer-events: none;
 }
 
-.puppet-head-shadow {
-  filter: drop-shadow(0 18px 32px rgba(15, 23, 42, 0.12));
-}
-
-/* ==========================================================================
-   RESPONSIVE DESIGN
-   ========================================================================== */
-
+/* Responsive adjustments */
 @media (max-width: 768px) {
   .corporate-hero-section {
-    padding: 2.5rem 1rem 3.5rem;
+    padding: 2.25rem 1rem 3rem;
   }
   .hero-heading {
-    font-size: 2.3rem;
+    font-size: 2.2rem;
   }
   .hero-description {
-    font-size: 1rem;
+    font-size: 0.98rem;
     margin-bottom: 1.5rem;
   }
   .btn-hero-explore,
@@ -239,14 +249,20 @@
     width: 100%;
     justify-content: center;
   }
-  .puppet-machine-svg {
-    max-height: 280px;
+  .puppet-character-rig {
+    max-height: 320px;
   }
 }
 
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  .puppet-stitch-path {
+  .puppet-character-rig,
+  .puppet-ground-shadow {
+    animation: none !important;
+    transform: none !important;
+  }
+  .puppet-stitch-navy {
     stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
   }
 }

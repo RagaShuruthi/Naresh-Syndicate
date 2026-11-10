@@ -1,160 +1,159 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ArrowRight, Calendar } from 'lucide-react';
 import '../styles/cinematic-hero.css';
 
-// Exact letter definitions for "NARESH SYNDICATES"
-const BRAND_LETTERS = [
-  { id: 'l-0', char: 'N', x: 140, width: 38, paths: ['M 0 34 L 0 0', 'M 0 0 L 26 34', 'M 26 34 L 26 0'] },
-  { id: 'l-1', char: 'A', x: 182, width: 38, paths: ['M 0 34 L 13 0', 'M 13 0 L 26 34', 'M 5 22 L 21 22'] },
-  { id: 'l-2', char: 'R', x: 224, width: 38, paths: ['M 0 34 L 0 0', 'M 0 0 C 20 0, 26 8, 20 17 C 14 21, 8 21, 0 21', 'M 11 21 L 26 34'] },
-  { id: 'l-3', char: 'E', x: 266, width: 34, paths: ['M 24 0 L 0 0', 'M 0 0 L 0 34', 'M 0 34 L 24 34', 'M 0 17 L 18 17'] },
-  { id: 'l-4', char: 'S', x: 304, width: 34, paths: ['M 24 6 C 20 0, 7 0, 3 6 C 0 13, 23 18, 23 26 C 23 34, 7 36, 0 28'] },
-  { id: 'l-5', char: 'H', x: 342, width: 38, paths: ['M 0 0 L 0 34', 'M 0 17 L 26 17', 'M 26 0 L 26 34'] },
-  { id: 'l-6', char: ' ', x: 384, width: 22, paths: [] }, // Space
-  { id: 'l-7', char: 'S', x: 410, width: 34, paths: ['M 24 6 C 20 0, 7 0, 3 6 C 0 13, 23 18, 23 26 C 23 34, 7 36, 0 28'] },
-  { id: 'l-8', char: 'Y', x: 448, width: 36, paths: ['M 0 0 L 14 17', 'M 28 0 L 14 17', 'M 14 17 L 14 34'] },
-  { id: 'l-9', char: 'N', x: 488, width: 38, paths: ['M 0 34 L 0 0', 'M 0 0 L 26 34', 'M 26 34 L 26 0'] },
-  { id: 'l-10', char: 'D', x: 530, width: 38, paths: ['M 0 34 L 0 0', 'M 0 0 C 22 0, 28 13, 26 17 C 24 24, 20 34, 0 34'] },
-  { id: 'l-11', char: 'I', x: 572, width: 16, paths: ['M 6 0 L 6 34', 'M 0 0 L 12 0', 'M 0 34 L 12 34'] },
-  { id: 'l-12', char: 'C', x: 592, width: 36, paths: ['M 26 8 C 23 0, 7 0, 3 10 C 0 20, 5 30, 15 34 C 23 36, 28 29, 28 25'] },
-  { id: 'l-13', char: 'A', x: 632, width: 38, paths: ['M 0 34 L 13 0', 'M 13 0 L 26 34', 'M 5 22 L 21 22'] },
-  { id: 'l-14', char: 'T', x: 674, width: 36, paths: ['M 0 0 L 30 0', 'M 15 0 L 15 34'] },
-  { id: 'l-15', char: 'E', x: 714, width: 34, paths: ['M 24 0 L 0 0', 'M 0 0 L 0 34', 'M 0 34 L 24 34', 'M 0 17 L 18 17'] },
-  { id: 'l-16', char: 'S', x: 752, width: 34, paths: ['M 24 6 C 20 0, 7 0, 3 6 C 0 13, 23 18, 23 26 C 23 34, 7 36, 0 28'] }
+// Exact letter stops across "NARESH SYNDICATES" (X: 380 to 1005 in 1376x768 coordinates)
+const STITCH_STOPS = [
+  { char: 'N', x: 450, cx: 428 },
+  { char: 'A', x: 498, cx: 474 },
+  { char: 'R', x: 536, cx: 512 },
+  { char: 'E', x: 567, cx: 546 },
+  { char: 'S', x: 597, cx: 582 },
+  { char: 'H', x: 642, cx: 618 },
+  { char: ' ', x: 653, cx: 648 },
+  { char: 'S', x: 685, cx: 668 },
+  { char: 'Y', x: 724, cx: 704 },
+  { char: 'N', x: 764, cx: 744 },
+  { char: 'D', x: 803, cx: 784 },
+  { char: 'I', x: 827, cx: 814 },
+  { char: 'C', x: 861, cx: 844 },
+  { char: 'A', x: 904, cx: 882 },
+  { char: 'T', x: 924, cx: 914 },
+  { char: 'E', x: 963, cx: 944 },
+  { char: 'S', x: 1010, cx: 984 }
 ];
 
 export default function CinematicTailoringHero({ onExploreClick, onScheduleVisitClick }) {
-  const heroRef = useRef(null);
-  const headRef = useRef(null);
-  const spoolRef = useRef(null);
-  const needleRef = useRef(null);
-  const fabricRef = useRef(null);
-  const threadPathRef = useRef(null);
-  const stitchPathsRef = useRef([]);
+  const containerRef = useRef(null);
+  const puppetRigRef = useRef(null);
+  const spoolDiscRef = useRef(null);
+  const sparkRef = useRef(null);
+  const dynamicThreadRef = useRef(null);
+  const clipRectRef = useRef(null);
+  const shimmerRef = useRef(null);
+
+  const [isCompleted, setIsCompleted] = useState(false);
 
   useEffect(() => {
-    // Check reduced motion
+    // Respect accessibility settings
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion) {
-      if (fabricRef.current) gsap.set(fabricRef.current, { x: -60 });
-      stitchPathsRef.current.forEach((path) => {
-        if (path) gsap.set(path, { strokeDashoffset: 0, opacity: 1 });
-      });
+      setIsCompleted(true);
+      if (clipRectRef.current) {
+        gsap.set(clipRectRef.current, { attr: { width: 630 } });
+      }
       return;
     }
 
     const ctx = gsap.context(() => {
-      // 1. Thread Spool continuous rotation atop the head
-      gsap.to(spoolRef.current, {
+      // 1. Organic 3D Puppet Floating & Inquisitive Tilt
+      gsap.to(puppetRigRef.current, {
+        y: -12,
+        rotation: -2.0,
+        duration: 2.2,
+        yoyo: true,
+        repeat: -1,
+        ease: 'sine.inOut'
+      });
+
+      // 2. Continuous Thread Spool Rotation (Center: 757, 100)
+      gsap.to(spoolDiscRef.current, {
         rotation: 360,
+        duration: 1.2,
         repeat: -1,
-        duration: 2.4,
         ease: 'none',
-        transformOrigin: 'center center'
+        transformOrigin: '757px 100px'
       });
 
-      // 2. Machine Head subtle character-like movement (playful breathing & curiosity tilt)
-      gsap.to(headRef.current, {
-        y: -6,
-        rotation: -1.2,
+      // 3. Dynamic Red Thread Vibration
+      gsap.to(dynamicThreadRef.current, {
+        attr: { d: 'M 757 100 C 720 120, 642 195, 636 215 C 625 250, 606 315, 616 532' },
+        duration: 0.075,
         repeat: -1,
         yoyo: true,
-        duration: 1.8,
-        ease: 'sine.inOut',
-        transformOrigin: '280px 100px'
-      });
-
-      // 3. Needle reciprocating up & down
-      const needleTween = gsap.to(needleRef.current, {
-        y: 18,
-        repeat: -1,
-        yoyo: true,
-        duration: 0.08,
         ease: 'power1.inOut'
       });
 
-      // 4. Initial setup for stitch paths
-      stitchPathsRef.current.forEach((pathEl) => {
-        if (pathEl) {
-          const len = pathEl.getTotalLength ? pathEl.getTotalLength() : 70;
-          gsap.set(pathEl, {
-            strokeDasharray: '4 2.5',
-            strokeDashoffset: len,
-            opacity: 0.15
-          });
+      // 4. Master Progressive Brand Stitching Sequence
+      const masterTimeline = gsap.timeline({
+        repeat: -1,
+        repeatDelay: 3.5,
+        onRepeat: () => {
+          setIsCompleted(false);
+          gsap.set(clipRectRef.current, { attr: { width: 0 } });
         }
       });
 
-      // 5. Main timeline: Fabric moves horizontally while letters are stitched
-      const needleStationX = 350; // Coordinates where the needle hits the fabric
+      // Start with blank unstitched fabric
+      masterTimeline.set(clipRectRef.current, { attr: { width: 0 } });
+      masterTimeline.set(sparkRef.current, { opacity: 0, scale: 0.5 });
+      masterTimeline.set(shimmerRef.current, { x: -200, opacity: 0 });
 
-      const tl = gsap.timeline({
-        repeat: -1,
-        repeatDelay: 2.5
-      });
+      // Progressive letter stitching
+      STITCH_STOPS.forEach((stop) => {
+        const targetWidth = stop.x - 380;
 
-      // Initial fabric entrance
-      tl.set(fabricRef.current, { x: 220 });
-
-      BRAND_LETTERS.forEach((letter) => {
-        if (letter.char === ' ') {
-          tl.to(fabricRef.current, {
-            x: -(letter.x - needleStationX + 12),
+        if (stop.char === ' ') {
+          masterTimeline.to(clipRectRef.current, {
+            attr: { width: targetWidth },
             duration: 0.12,
             ease: 'linear'
           });
           return;
         }
 
-        const letterTargetShift = -(letter.x - needleStationX);
-
-        // Move fabric so active letter aligns under needle
-        tl.to(fabricRef.current, {
-          x: letterTargetShift,
-          duration: 0.22,
-          ease: 'power1.inOut'
+        masterTimeline.to(clipRectRef.current, {
+          attr: { width: targetWidth },
+          duration: 0.15,
+          ease: 'power1.out',
+          onStart: () => {
+            // Tactile puncture micro-spark at letter stitch point
+            gsap.set(sparkRef.current, {
+              attr: { cx: stop.cx, cy: 572 }
+            });
+            gsap.fromTo(sparkRef.current,
+              { opacity: 0.95, scale: 0.6 },
+              { opacity: 0, scale: 1.5, duration: 0.1, ease: 'power2.out' }
+            );
+          }
         });
-
-        // Stitch this letter's vector paths
-        const letterPaths = stitchPathsRef.current.filter(p => p && p.dataset.letterId === letter.id);
-        if (letterPaths.length > 0) {
-          letterPaths.forEach((pathEl) => {
-            tl.to(pathEl, {
-              strokeDashoffset: 0,
-              opacity: 1,
-              duration: 0.18 / letterPaths.length,
-              ease: 'power1.out'
-            }, '<');
-          });
-        }
       });
 
-      // Completed all letters: fabric pauses in center showcase position
-      tl.to(fabricRef.current, {
-        x: -60,
-        duration: 0.8,
-        ease: 'power2.inOut'
+      // Fully stitched: reveal full 630px width
+      masterTimeline.to(clipRectRef.current, {
+        attr: { width: 630 },
+        duration: 0.1,
+        onComplete: () => setIsCompleted(true)
       });
 
-      // Subtle celebration nod from the 3D puppet head
-      tl.to(headRef.current, {
-        y: 3,
-        duration: 0.2,
+      // Shimmer sweep across completed "NARESH SYNDICATES"
+      masterTimeline.fromTo(shimmerRef.current,
+        { x: 370, opacity: 0.85 },
+        { x: 1030, opacity: 0, duration: 0.85, ease: 'power2.out' }
+      );
+
+      // Charming puppet head nod of pride & joy
+      masterTimeline.to(puppetRigRef.current, {
+        y: 4,
+        rotation: 0.8,
+        duration: 0.24,
         yoyo: true,
         repeat: 1,
         ease: 'power2.out'
-      }, '-=0.2');
+      }, '-=0.5');
 
-      // Reset for loop
-      tl.to({}, { duration: 2 });
-      tl.to(stitchPathsRef.current, {
-        opacity: 0.15,
-        strokeDashoffset: 70,
-        duration: 0.5
+      // Hold completed view before repeat
+      masterTimeline.to({}, { duration: 3.2 });
+
+      // Clean fade reset
+      masterTimeline.to(clipRectRef.current, {
+        attr: { width: 0 },
+        duration: 0.35,
+        ease: 'power2.inOut'
       });
-    }, heroRef);
+    }, containerRef);
 
     return () => ctx.revert();
   }, []);
@@ -163,12 +162,12 @@ export default function CinematicTailoringHero({ onExploreClick, onScheduleVisit
     <section 
       className="corporate-hero-section" 
       id="home"
-      ref={heroRef}
+      ref={containerRef}
       aria-label="Naresh Syndicates Corporate Hero Section"
     >
       <div className="corporate-hero-container">
         {/* ================================================================
-            EXACT ORDER REQUESTED:
+            EXACT 5-TIER LAYOUT ORDER:
             1. Small elegant company tagline
             2. Large NARESH SYNDICATES heading
             3. Short business description
@@ -192,7 +191,7 @@ export default function CinematicTailoringHero({ onExploreClick, onScheduleVisit
             Authorized industrial sewing machines, automated lockstitch systems, and genuine calibration spares for high-speed apparel manufacturers in Tirupur and worldwide.
           </p>
 
-          {/* 4 & 5. Buttons */}
+          {/* 4 & 5. Action Buttons Group */}
           <div className="hero-cta-group">
             {/* 4. Explore Machines */}
             <button 
@@ -217,165 +216,123 @@ export default function CinematicTailoringHero({ onExploreClick, onScheduleVisit
         </div>
 
         {/* ================================================================
-            3D PUPPET SEWING MACHINE
-            Shows ONLY:
-            - Upper machine head (with charming puppet movement)
-            - Needle (moving up & down)
-            - Thread spool (rotating)
-            - Presser foot
-            - Fabric (moving horizontally)
-            No table, no stand, no complete machine body.
+            CHARMING 3D ANIMATED PUPPET INDUSTRIAL SEWING MACHINE
+            Features:
+            - Stylized 3D animated movie puppet character (Pixar style)
+            - Exaggerated rounded chubby proportions, oversized cute head
+            - Soft toy-like pearl-white body with brushed silver details & navy rim
+            - Suspended in mid-air above a clean white fabric ribbon
+            - Stitches "NARESH SYNDICATES" progressively onto the fabric
+            - Rotating thread spool, dynamic red thread
+            - Organic tilt, bob, and proud puppet nod
+            - Pure white studio environment with soft contact shadows
+            - ONLY the upper head, needle mechanism, spool & presser foot
             ================================================================ */}
-        <div className="puppet-machine-wrapper">
-          <svg 
-            className="puppet-machine-svg" 
-            viewBox="0 0 880 340" 
-            fill="none" 
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              {/* Soft 3D Puppet Shading Gradients */}
-              <linearGradient id="puppetHeadBody" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#FFFFFF" />
-                <stop offset="35%" stopColor="#F8FAFC" />
-                <stop offset="80%" stopColor="#E2E8F0" />
-                <stop offset="100%" stopColor="#CBD5E1" />
-              </linearGradient>
+        <div className="puppet-stage-container">
+          {/* 3D Animated Puppet Character Rig */}
+          <div className="puppet-character-rig" ref={puppetRigRef}>
+            {/* Base Layer: 3D Puppet with clean unstitched white fabric */}
+            <img 
+              src="/assets/hero/puppet_character_blank.png" 
+              alt="Naresh Syndicates 3D Puppet Sewing Machine" 
+              className="puppet-render-img"
+            />
 
-              <linearGradient id="puppetSpoolWood" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#DC2626" />
-                <stop offset="40%" stopColor="#EF4444" />
-                <stop offset="85%" stopColor="#B91C1C" />
-                <stop offset="100%" stopColor="#991B1B" />
-              </linearGradient>
+            {/* Interactive Vector Animation Layer & Progressive Stitching Reveal */}
+            <svg 
+              className="puppet-interactive-overlay"
+              viewBox="0 0 1376 768" 
+              fill="none" 
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                {/* Needle Puncture Glow */}
+                <radialGradient id="stitchPunctureGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="#DC2626" stopOpacity="0.9" />
+                  <stop offset="45%" stopColor="#EF4444" stopOpacity="0.4" />
+                  <stop offset="100%" stopColor="#DC2626" stopOpacity="0" />
+                </radialGradient>
 
-              <linearGradient id="puppetChromeSteel" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#F1F5F9" />
-                <stop offset="45%" stopColor="#FFFFFF" />
-                <stop offset="75%" stopColor="#CBD5E1" />
-                <stop offset="100%" stopColor="#94A3B8" />
-              </linearGradient>
+                {/* Rotating Spool Rim Gradient */}
+                <linearGradient id="puppetSpoolGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#DC2626" />
+                  <stop offset="50%" stopColor="#EF4444" />
+                  <stop offset="100%" stopColor="#991B1B" />
+                </linearGradient>
 
-              <filter id="puppetSoftShadow" x="-10%" y="-10%" width="125%" height="130%">
-                <feDropShadow dx="0" dy="10" stdDeviation="10" floodColor="#0F172A" floodOpacity="0.08" />
-              </filter>
-            </defs>
+                {/* Progressive Stitching Reveal Clip Path */}
+                <clipPath id="brandStitchClip">
+                  <rect 
+                    ref={clipRectRef} 
+                    x="380" 
+                    y="535" 
+                    width="0" 
+                    height="95" 
+                  />
+                </clipPath>
 
-            {/* LAYER 1: FABRIC RIBBON (Moves Horizontally) */}
-            <g id="puppetFabricGroup" ref={fabricRef} className="puppet-fabric-shadow">
-              {/* Luxury Crisp Woven Fabric Strip */}
+                {/* Shimmer Highlight Gradient */}
+                <linearGradient id="stitchShimmerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
+                  <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.8" />
+                  <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+
+              {/* 1. PROGRESSIVE STITCHED LETTERS LAYER */}
+              <g clipPath="url(#brandStitchClip)">
+                <image 
+                  href="/assets/hero/puppet_character_letters.png" 
+                  x="0" 
+                  y="0" 
+                  width="1376" 
+                  height="768" 
+                />
+              </g>
+
+              {/* Shimmer sweep bar on completed text */}
               <rect 
-                x="80" 
-                y="226" 
-                width="840" 
-                height="62" 
-                rx="6" 
-                fill="#FFFFFF" 
-                stroke="#E2E8F0" 
-                strokeWidth="1.2" 
-              />
-              {/* Top and Bottom Subtle Tailoring Stitch Hem Lines */}
-              <line x1="90" y1="232" x2="910" y2="232" stroke="#DC2626" strokeWidth="1.2" strokeDasharray="4 3" opacity="0.6" />
-              <line x1="90" y1="282" x2="910" y2="282" stroke="#DC2626" strokeWidth="1.2" strokeDasharray="4 3" opacity="0.6" />
-
-              {/* STITCHED LETTERS: NARESH SYNDICATES */}
-              <g id="brandStitches">
-                {BRAND_LETTERS.map((letter) => {
-                  if (letter.char === ' ') return null;
-                  return (
-                    <g key={letter.id} transform={`translate(${letter.x}, 242)`}>
-                      {letter.paths.map((d, pIdx) => (
-                        <path
-                          key={`${letter.id}-${pIdx}`}
-                          ref={(el) => {
-                            if (el && !stitchPathsRef.current.includes(el)) {
-                              stitchPathsRef.current.push(el);
-                            }
-                          }}
-                          data-letter-id={letter.id}
-                          d={d}
-                          className="puppet-stitch-path"
-                        />
-                      ))}
-                    </g>
-                  );
-                })}
-              </g>
-            </g>
-
-            {/* LAYER 2: 3D PUPPET UPPER MACHINE HEAD (Floating Character) */}
-            <g id="puppetHeadGroup" ref={headRef} className="puppet-head-shadow">
-              {/* Main Machine Head Casting (Upper Head Only) */}
-              <path 
-                d="M 280 90 C 280 65, 300 50, 330 50 L 560 50 C 585 50, 600 68, 600 95 L 600 170 C 600 185, 585 192, 570 192 L 340 192 C 320 192, 305 180, 295 160 L 280 120 Z" 
-                fill="url(#puppetHeadBody)" 
-                stroke="#CBD5E1" 
-                strokeWidth="1.5" 
+                ref={shimmerRef} 
+                x="0" 
+                y="550" 
+                width="80" 
+                height="65" 
+                fill="url(#stitchShimmerGrad)" 
+                pointerEvents="none" 
               />
 
-              {/* Puppet Head Snout Bevel & Nose Highlight */}
-              <path d="M 330 52 L 310 120 C 305 138, 315 155, 330 160" fill="none" stroke="rgba(255,255,255,0.85)" strokeWidth="2" />
-              
-              {/* Subtle Red Accent Stripe along the Head */}
-              <rect x="340" y="80" width="220" height="4" rx="2" fill="#DC2626" opacity="0.85" />
-
-              {/* Charming Brand Badge: NARESH */}
-              <rect x="410" y="98" width="95" height="22" rx="4" fill="#0F172A" />
-              <text x="424" y="113" fill="#FFFFFF" fontSize="9" fontWeight="800" letterSpacing="0.1em" fontFamily="'Outfit', sans-serif">
-                NARESH
-              </text>
-
-              {/* Charming Friendly Chrome Control Dial */}
-              <circle cx="545" cy="130" r="14" fill="url(#puppetChromeSteel)" stroke="#94A3B8" strokeWidth="1" />
-              <circle cx="545" cy="130" r="8" fill="#FFFFFF" />
-              <circle cx="545" cy="130" r="3" fill="#DC2626" />
-
-              {/* THREAD SPOOL (Rotating on top pin) */}
-              <g id="puppetSpool" ref={spoolRef} transform="translate(520, 26)">
-                {/* Spool Pin */}
-                <line x1="0" y1="-12" x2="0" y2="24" stroke="#94A3B8" strokeWidth="2" />
-                {/* Spool Top Rim */}
-                <ellipse cx="0" cy="-6" rx="14" ry="4" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="0.8" />
-                {/* Thread Body wound with vibrant red thread */}
-                <rect x="-12" y="-5" width="24" height="22" rx="3" fill="url(#puppetSpoolWood)" />
-                {/* Thread texture rings */}
-                <line x1="-12" y1="2" x2="12" y2="2" stroke="#FCA5A5" strokeWidth="0.8" />
-                <line x1="-12" y1="8" x2="12" y2="8" stroke="#FCA5A5" strokeWidth="0.8" />
-                {/* Spool Bottom Rim */}
-                <ellipse cx="0" cy="17" rx="14" ry="4" fill="#E2E8F0" stroke="#94A3B8" strokeWidth="0.8" />
+              {/* 2. ROTATING THREAD SPOOL (Center: 757, 100) */}
+              <g ref={spoolDiscRef} transform="translate(757, 100)">
+                <circle cx="0" cy="0" r="15" fill="url(#puppetSpoolGrad)" stroke="#B91C1C" strokeWidth="1" opacity="0.95" />
+                <line x1="-11" y1="0" x2="11" y2="0" stroke="#FCA5A5" strokeWidth="1.5" strokeLinecap="round" />
+                <line x1="0" y1="-11" x2="0" y2="11" stroke="#FCA5A5" strokeWidth="1.5" strokeLinecap="round" />
+                <circle cx="0" cy="0" r="3.5" fill="#FFFFFF" />
               </g>
 
-              {/* Dynamic Red Thread Path */}
+              {/* 3. DYNAMIC RED THREAD (Spool -> Guide Eyelet -> Needle Eye) */}
               <path 
-                ref={threadPathRef}
-                d="M 508 30 C 440 25, 360 60, 350 140 C 345 165, 350 190, 350 220" 
+                ref={dynamicThreadRef}
+                d="M 757 100 C 720 120, 642 195, 636 215 C 625 250, 606 315, 616 525" 
                 stroke="#DC2626" 
-                strokeWidth="1.6" 
+                strokeWidth="2.2" 
                 strokeLinecap="round" 
                 fill="none" 
               />
 
-              {/* PRESSER FOOT (Articulated split-toe foot resting over fabric) */}
-              <g id="puppetPresserFoot" transform="translate(346, 175)">
-                <rect x="-2" y="0" width="4" height="58" fill="url(#puppetChromeSteel)" stroke="#94A3B8" strokeWidth="0.6" />
-                {/* Foot Plate */}
-                <path d="M -10 54 L 14 54 L 18 57 L -12 57 Z" fill="url(#puppetChromeSteel)" stroke="#64748B" strokeWidth="0.8" />
-                <rect x="1" y="52" width="3" height="4" fill="#0F172A" />
-              </g>
-
-              {/* NEEDLE (Moving Up and Down into fabric) */}
-              <g id="puppetNeedle" ref={needleRef} transform="translate(350, 168)">
-                <rect x="-1.5" y="0" width="3" height="52" fill="url(#puppetChromeSteel)" stroke="#64748B" strokeWidth="0.5" />
-                {/* Needle Clamp */}
-                <rect x="-4" y="42" width="8" height="6" rx="1" fill="#334155" />
-                {/* Tapered Blade & Point */}
-                <path d="M -1 48 L 1 48 L 0 66 Z" fill="url(#puppetChromeSteel)" />
-                <ellipse cx="0" cy="60" rx="0.6" ry="1.2" fill="#0F172A" />
-              </g>
-            </g>
-          </svg>
+              {/* 4. TACTILE PUNCTURE MICRO-SPARK */}
+              <circle 
+                ref={sparkRef} 
+                cx="616" 
+                cy="560" 
+                r="14" 
+                fill="url(#stitchPunctureGlow)" 
+                pointerEvents="none" 
+              />
+            </svg>
+          </div>
         </div>
       </div>
     </section>
   );
 }
+
