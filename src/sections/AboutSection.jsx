@@ -2,6 +2,7 @@ import React from 'react';
 import { Wrench, Shield, CheckCircle2, MapPin } from 'lucide-react';
 import { COMPANY_INFO } from '../data/products';
 import Reveal from '../components/Reveal';
+import PuppetSewingMachineAnimation from '../components/PuppetSewingMachineAnimation';
 
 export default function AboutSection({ onContactClick }) {
   return (
@@ -66,19 +67,20 @@ export default function AboutSection({ onContactClick }) {
             </div>
           </Reveal>
 
-          {/* Right Column: Visual Machinery Display */}
+          {/* Right Column: 3D Puppet Sewing Machine Animation */}
           <Reveal direction="right" delay={200} duration={800}>
-            <div>
-              <div style={{ borderRadius: 'var(--radius-md)', overflow: 'hidden', boxShadow: 'var(--shadow-xl)', border: '1px solid var(--border-light)' }}>
-                <img 
-                  src="/assets/banners/veehold-banner.jpg" 
-                  alt="Naresh & Naresh Syndicate Machinery Equipment" 
-                  style={{ width: '100%', height: 'auto', display: 'block' }}
-                  onError={(e) => {
-                    e.target.src = '/assets/hero/slide-1.jpg';
-                  }}
-                />
-              </div>
+            <div style={{ 
+              backgroundColor: '#FFFFFF', 
+              borderRadius: 'var(--radius-lg)', 
+              padding: '1rem', 
+              border: '1px solid var(--border-light)', 
+              boxShadow: '0 20px 40px -15px rgba(15, 23, 42, 0.08)',
+              overflow: 'hidden',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center'
+            }}>
+              <PuppetSewingMachineAnimation idPrefix="about" />
             </div>
           </Reveal>
         </div>
