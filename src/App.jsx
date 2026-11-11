@@ -6,6 +6,7 @@ import HomePage from './pages/HomePage';
 import CataloguePage from './pages/CataloguePage';
 import MachineDetailPage from './pages/MachineDetailPage';
 import TrackingPage from './pages/TrackingPage';
+import ContactPage from './pages/ContactPage';
 import AdminLoginPage from './pages/AdminLoginPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import ShowroomVisitModal from './components/ShowroomVisitModal';
@@ -29,6 +30,7 @@ function AppLayout() {
           <Route path="/catalogue" element={<CataloguePage />} />
           <Route path="/machines" element={<CataloguePage />} />
           <Route path="/machines/:slug" element={<MachineDetailPage />} />
+          <Route path="/contact" element={<ContactPage onOpenShowroomModal={() => setGlobalVisitModalOpen(true)} />} />
           <Route path="/track" element={<TrackingPage />} />
           <Route path="/admin/login" element={<AdminLoginPage />} />
           <Route path="/admin" element={<AdminDashboardPage />} />

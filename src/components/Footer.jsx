@@ -50,6 +50,9 @@ export default function Footer() {
                 <Link to="/catalogue">Full Machinery Catalogue</Link>
               </li>
               <li>
+                <Link to="/contact">Contact & Showroom</Link>
+              </li>
+              <li>
                 <Link to="/track">Track Booking & Visits</Link>
               </li>
               <li>

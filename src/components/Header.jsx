@@ -99,12 +99,13 @@ export default function Header({ onOpenShowroomModal }) {
                 </button>
               </li>
               <li>
-                <button 
-                  className="nav-link"
-                  onClick={() => handleNavClick('/#contact')}
+                <Link 
+                  to="/contact" 
+                  className={`nav-link ${location.pathname === '/contact' ? 'active' : ''}`}
+                  onClick={() => setMobileMenuOpen(false)}
                 >
                   Contact Us
-                </button>
+                </Link>
               </li>
             </ul>
           </nav>
@@ -113,7 +114,7 @@ export default function Header({ onOpenShowroomModal }) {
           <div className="header-actions">
             <button 
               className="btn btn-primary"
-              onClick={() => onOpenShowroomModal ? onOpenShowroomModal() : handleNavClick('/#contact')}
+              onClick={() => onOpenShowroomModal ? onOpenShowroomModal() : navigate('/contact')}
               id="headerEnquireBtn"
             >
               <span>Enquire Now</span>
@@ -148,7 +149,7 @@ export default function Header({ onOpenShowroomModal }) {
             <a href="#process" onClick={(e) => { e.preventDefault(); handleNavClick('/#process'); }}>Services</a>
           </li>
           <li className="mobile-nav-item">
-            <a href="#contact" onClick={(e) => { e.preventDefault(); handleNavClick('/#contact'); }}>Contact Us</a>
+            <Link to="/contact" onClick={() => setMobileMenuOpen(false)}>Contact Us</Link>
           </li>
           <li className="mobile-nav-item">
             <button 
@@ -157,7 +158,7 @@ export default function Header({ onOpenShowroomModal }) {
               onClick={() => {
                 setMobileMenuOpen(false);
                 if (onOpenShowroomModal) onOpenShowroomModal();
-                else handleNavClick('/#contact');
+                else navigate('/contact');
               }}
             >
               <span>Enquire Now</span>
