@@ -168,9 +168,9 @@ export default function PuppetSewingMachineAnimation({ idPrefix = 'about' }) {
       style={{ width: '100%', maxWidth: '100%', margin: 0 }}
     >
       <div className="puppet-character-rig" ref={puppetRigRef}>
-        {/* Base Layer: 3D Puppet with clean unstitched white fabric */}
+        {/* Base Layer: 3D Puppet with clean transparent background */}
         <img 
-          src="/assets/hero/puppet_character_blank.png" 
+          src="/assets/hero/puppet_character_transparent.png" 
           alt="Naresh Syndicates 3D Puppet Sewing Machine" 
           className="puppet-render-img"
         />

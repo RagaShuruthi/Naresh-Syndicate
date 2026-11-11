@@ -70,15 +70,11 @@ export default function AboutSection({ onContactClick }) {
           {/* Right Column: 3D Puppet Sewing Machine Animation */}
           <Reveal direction="right" delay={200} duration={800}>
             <div style={{ 
-              backgroundColor: '#FFFFFF', 
-              borderRadius: 'var(--radius-lg)', 
-              padding: '1rem', 
-              border: '1px solid var(--border-light)', 
-              boxShadow: '0 20px 40px -15px rgba(15, 23, 42, 0.08)',
-              overflow: 'hidden',
+              width: '100%',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center'
+              justifyContent: 'center',
+              background: 'transparent'
             }}>
               <PuppetSewingMachineAnimation idPrefix="about" />
             </div>
