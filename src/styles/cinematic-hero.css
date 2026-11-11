@@ -6,7 +6,7 @@
 .corporate-hero-section {
   position: relative;
   width: 100%;
-  background: #FFFFFF;
+  background: radial-gradient(ellipse 80% 70% at 50% 50%, #F3F4F5 0%, #E7E9EA 55%, #DFE1E3 100%);
   color: #0F172A;
   overflow: hidden;
   padding: 2.5rem 1.5rem 3.5rem;
@@ -36,7 +36,7 @@
 .hero-video-wrapper {
   position: relative;
   width: 100%;
-  max-width: 1340px;
+  max-width: 1280px;
   margin: 0 auto;
   opacity: 1;
   transition: opacity 0.7s ease;
@@ -45,6 +45,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  background: transparent;
 }
 
 .hero-video-wrapper.video-fade-out {
@@ -53,61 +54,87 @@
   left: 50%;
   transform: translate(-50%, -50%);
   width: 100%;
-  max-width: 1340px;
+  max-width: 1280px;
   opacity: 0;
   pointer-events: none;
   z-index: 5;
 }
 
-/* Responsive 16:9 Aspect Ratio Video Box */
-.hero-video-box {
+/* Seamless Video Box: NO card box, NO borders, NO drop shadow */
+.hero-video-box.seamless-video-box {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: var(--radius-lg, 16px);
-  overflow: hidden;
-  background: #FFFFFF;
-  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.08);
-  border: 1px solid #E2E8F0;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible;
+  background: transparent !important;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.hero-native-video {
+/* Seamless Video: feathered edge so it blends 100% invisibly into the section background */
+.hero-native-video.seamless-native-video {
   width: 100%;
   height: 100%;
   display: block;
   object-fit: contain;
-  background: #FFFFFF;
+  background: transparent !important;
+  -webkit-mask-image: radial-gradient(ellipse 95% 92% at 50% 50%, black 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse 95% 92% at 50% 50%, black 78%, transparent 100%);
 }
 
-/* Skip Intro button badge */
-.cinematic-skip-badge {
+/* Top control bar: Sound & Skip */
+.hero-video-top-bar {
   position: absolute;
-  top: 1.25rem;
+  top: 1rem;
   right: 1.25rem;
-  z-index: 10;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cinematic-control-badge {
   background: rgba(15, 23, 42, 0.85);
   backdrop-filter: blur(8px);
   color: #FFFFFF;
-  font-size: 0.85rem;
+  font-size: 0.825rem;
   font-weight: 600;
-  padding: 0.5rem 1.15rem;
+  padding: 0.45rem 1rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   display: flex;
   align-items: center;
   gap: 0.45rem;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
   transition: all 0.2s ease;
 }
 
-.cinematic-skip-badge:hover {
+.cinematic-control-badge:hover {
+  background: #0F172A;
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.cinematic-control-badge.sound-badge {
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1.5px solid #CBD5E1;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+}
+
+.cinematic-control-badge.sound-badge:hover {
+  background: #F8FAFC;
+  border-color: #0F172A;
+}
+
+.cinematic-control-badge.skip-badge:hover {
   background: #DC2626;
   border-color: #DC2626;
-  transform: scale(1.04);
 }
 
 /* 2. Revealed Header Text (Appears after video finishes) */
