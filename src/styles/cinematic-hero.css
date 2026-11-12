@@ -6,15 +6,17 @@
 .corporate-hero-section {
   position: relative;
   width: 100%;
-  background: radial-gradient(ellipse 80% 70% at 50% 50%, #F3F4F5 0%, #E7E9EA 55%, #DFE1E3 100%);
+  background: #E2E3E4;
   color: #0F172A;
   overflow: hidden;
-  padding: 2.5rem 1.5rem 3.5rem;
+  padding: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: calc(90vh - 75px);
+  min-height: 440px;
+  max-height: 520px;
+  height: 480px;
 }
 
 /* ==========================================================================
@@ -24,7 +26,8 @@
 .hero-transition-stage {
   position: relative;
   width: 100%;
-  max-width: 1340px;
+  height: 100%;
+  max-width: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -32,12 +35,14 @@
   justify-content: center;
 }
 
-/* 1. Video Wrapper (Plays first) */
+/* 1. Video Wrapper (Plays first) - Seamless Full Bleed */
 .hero-video-wrapper {
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
+  height: 100%;
+  max-width: 100%;
+  margin: 0;
   opacity: 1;
   transition: opacity 0.7s ease;
   will-change: opacity;
@@ -45,45 +50,46 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: transparent;
+  background: #E2E3E4;
+  overflow: hidden;
+  z-index: 2;
 }
 
 .hero-video-wrapper.video-fade-out {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  inset: 0;
   width: 100%;
-  max-width: 1280px;
+  height: 100%;
   opacity: 0;
   pointer-events: none;
-  z-index: 5;
+  z-index: 1;
 }
 
 /* Seamless Video Box: NO card box, NO borders, NO drop shadow */
 .hero-video-box.seamless-video-box {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 100%;
   border: none !important;
   box-shadow: none !important;
   border-radius: 0 !important;
-  overflow: visible;
-  background: transparent !important;
+  overflow: hidden;
+  background: #E2E3E4 !important;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Seamless Video: feathered edge so it blends 100% invisibly into the section background */
+/* Seamless Video: Fills container cleanly, matching background with zero visible seam */
 .hero-native-video.seamless-native-video {
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: contain;
-  background: transparent !important;
-  -webkit-mask-image: radial-gradient(ellipse 95% 92% at 50% 50%, black 78%, transparent 100%);
-  mask-image: radial-gradient(ellipse 95% 92% at 50% 50%, black 78%, transparent 100%);
+  object-fit: cover;
+  object-position: center;
+  background: #E2E3E4 !important;
+  border: none !important;
+  outline: none !important;
 }
 
 /* Top control bar: Sound & Skip */
@@ -137,24 +143,26 @@
   border-color: #DC2626;
 }
 
-/* 2. Revealed Header Text (Appears after video finishes) */
+/* 2. Revealed Header Text (Appears after video finishes) - Compact & Elegant */
 .clean-hero-revealed-container {
+  position: relative;
   width: 100%;
-  max-width: 980px;
+  max-width: 860px;
   margin: 0 auto;
   text-align: center;
-  padding: 3.5rem 1.5rem 4rem;
+  padding: 1.5rem 1.25rem 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  animation: cleanHeroEntrance 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: cleanHeroEntrance 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  z-index: 3;
 }
 
 @keyframes cleanHeroEntrance {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -162,32 +170,51 @@
   }
 }
 
-
 .hero-text-block.clean-center {
   align-items: center;
   text-align: center;
   margin: 0 auto;
-  max-width: 860px;
+  max-width: 760px;
 }
 
 .clean-hero-heading {
-  font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+  font-size: clamp(1.85rem, 3.4vw, 2.65rem);
   text-align: center;
-  letter-spacing: -0.035em;
-  margin-bottom: 1.5rem;
-  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+  line-height: 1.1;
+  font-weight: 900;
 }
 
 .clean-hero-description {
   text-align: center;
-  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
-  max-width: 720px;
-  margin: 0 auto 2.5rem;
-  line-height: 1.7;
+  font-size: clamp(0.88rem, 1.05vw, 1rem);
+  max-width: 620px;
+  margin: 0 auto 1.35rem;
+  line-height: 1.6;
+  color: #475569;
 }
 
 .clean-hero-cta {
   justify-content: center;
+}
+
+/* Replay Progress Bar: 20-second visual indicator */
+.replay-progress-bar-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  z-index: 10;
+}
+
+.replay-progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #DC2626, #EF4444);
+  transition: width 1s linear;
 }
 
 /* Hero Container — 2-Column Split Layout (Text Left, 3D Animation Right) */
@@ -285,9 +312,9 @@
 .btn-hero-explore {
   background-color: #0F172A;
   color: #FFFFFF;
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  padding: 0.9rem 2.2rem;
+  padding: 0.75rem 1.85rem;
   border-radius: 999px;
   border: 1px solid #0F172A;
   display: inline-flex;
@@ -295,7 +322,7 @@
   gap: 0.55rem;
   cursor: pointer;
   text-decoration: none;
-  box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.2);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -303,16 +330,16 @@
   background-color: #DC2626; /* Subtle red accent on hover */
   border-color: #DC2626;
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px -4px rgba(220, 38, 38, 0.3);
+  box-shadow: 0 10px 22px -4px rgba(220, 38, 38, 0.3);
 }
 
 /* 5. Schedule a Visit button (Secondary) */
 .btn-hero-visit {
   background-color: #FFFFFF;
   color: #0F172A;
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  padding: 0.9rem 2.2rem;
+  padding: 0.75rem 1.85rem;
   border-radius: 999px;
   border: 1.5px solid #CBD5E1;
   display: inline-flex;
@@ -320,7 +347,7 @@
   gap: 0.55rem;
   cursor: pointer;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -328,17 +355,17 @@
   background-color: #F8FAFC;
   border-color: #0F172A;
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
 }
 
 /* Replay Cinematic Video Button */
 .btn-hero-replay {
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(8px);
   color: #334155;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  padding: 0.85rem 1.35rem;
+  padding: 0.72rem 1.35rem;
   border-radius: 999px;
   border: 1.5px solid #CBD5E1;
   display: inline-flex;
@@ -440,13 +467,14 @@
 /* Responsive adjustments */
 @media (max-width: 1024px) {
   .corporate-hero-section {
-    padding: 2.75rem 1.25rem 3.5rem;
-    min-height: auto;
+    padding: 1.5rem 1rem;
+    min-height: 420px;
+    height: auto;
   }
   .corporate-hero-container {
     grid-template-columns: 1fr;
     text-align: center;
-    gap: 2.5rem;
+    gap: 2rem;
   }
   .hero-text-block {
     align-items: center;
@@ -456,46 +484,52 @@
   }
   .hero-heading {
     text-align: center;
-    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-size: clamp(1.9rem, 4.5vw, 2.5rem);
   }
   .hero-description {
     text-align: center;
-    margin: 0 auto 1.75rem;
+    margin: 0 auto 1.35rem;
   }
   .hero-cta-group {
     justify-content: center;
   }
   .puppet-stage-container {
-    max-width: 600px;
+    max-width: 540px;
     margin: 0 auto;
   }
 }
 
 @media (max-width: 640px) {
   .corporate-hero-section {
-    padding: 1.5rem 1rem 2.5rem;
+    padding: 1.25rem 0.75rem 1.75rem;
+    min-height: 380px;
+    height: auto;
   }
   .hero-transition-stage {
-    min-height: 320px;
+    min-height: 340px;
   }
-  .hero-video-box {
-    border-radius: 12px;
+  .hero-native-video.seamless-native-video {
+    object-fit: cover;
   }
-  .cinematic-skip-badge {
-    top: 0.75rem;
-    right: 0.75rem;
-    padding: 0.4rem 0.85rem;
-    font-size: 0.78rem;
+  .hero-video-top-bar {
+    top: 0.65rem;
+    right: 0.65rem;
+    gap: 0.4rem;
+  }
+  .cinematic-control-badge {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
   }
   .clean-hero-revealed-container {
-    padding: 2rem 0.75rem 2.5rem;
+    padding: 1.25rem 0.5rem 1.5rem;
   }
-  .hero-heading {
-    font-size: 2.1rem;
+  .clean-hero-heading {
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
   }
-  .hero-description {
-    font-size: 0.96rem;
-    margin-bottom: 1.5rem;
+  .clean-hero-description {
+    font-size: 0.88rem;
+    margin-bottom: 1.15rem;
   }
   .btn-hero-explore,
   .btn-hero-visit,

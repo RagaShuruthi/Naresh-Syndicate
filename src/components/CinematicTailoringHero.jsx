@@ -11,6 +11,7 @@ export default function CinematicTailoringHero({ onExploreClick, onScheduleVisit
   const [isContentVisible, setIsContentVisible] = useState(false);
   const [isMuted, setIsMuted] = useState(false); // Want sound!
   const [showUnmutePrompt, setShowUnmutePrompt] = useState(false);
+  const [replayCountdown, setReplayCountdown] = useState(20);
   const videoRef = useRef(null);
 
   // Transition when video completes
@@ -39,12 +40,10 @@ export default function CinematicTailoringHero({ onExploreClick, onScheduleVisit
 
     if (playPromise !== undefined) {
       playPromise.then(() => {
-        // Unmuted playback allowed!
         setIsMuted(false);
         setShowUnmutePrompt(false);
       }).catch((err) => {
         console.log('Unmuted autoplay restricted by browser policy, starting muted:', err);
-        // Browser blocked unmuted autoplay -> play muted and prompt to enable sound
         video.muted = true;
         setIsMuted(true);
         setShowUnmutePrompt(true);
@@ -85,10 +84,12 @@ export default function CinematicTailoringHero({ onExploreClick, onScheduleVisit
     }
   };
 
-  const handleReplayVideo = () => {
+  // Replay handler
+  const handleReplayVideo = useCallback(() => {
     setIsVideoActive(true);
     setIsFadingOut(false);
     setIsContentVisible(false);
+    setReplayCountdown(20);
 
     setTimeout(() => {
       if (videoRef.current) {
@@ -97,7 +98,26 @@ export default function CinematicTailoringHero({ onExploreClick, onScheduleVisit
         videoRef.current.play().catch(() => {});
       }
     }, 50);
-  };
+  }, [isMuted]);
+
+  // Wordings stay for 20 seconds, then automatically replay the video animation
+  useEffect(() => {
+    if (!isContentVisible) return;
+
+    setReplayCountdown(20);
+    const timer = setInterval(() => {
+      setReplayCountdown((prev) => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          handleReplayVideo();
+          return 20;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [isContentVisible, handleReplayVideo]);
 
   return (
     <section 
@@ -211,12 +231,24 @@ export default function CinematicTailoringHero({ onExploreClick, onScheduleVisit
                   className="btn-hero-replay"
                   onClick={handleReplayVideo}
                   id="heroReplayBtn"
-                  title="Watch animated video again"
+                  title={`Watch animated video again (auto-replays in ${replayCountdown}s)`}
                 >
                   <RotateCcw size={15} color="#DC2626" />
-                  <span>Replay Animation</span>
+                  <span>Replay Video ({replayCountdown}s)</span>
                 </button>
               </div>
+            </div>
+
+            {/* Subtle 20s countdown progress bar */}
+            <div 
+              className="replay-progress-bar-container" 
+              title={`Wordings stay for 20s. Auto-replaying in ${replayCountdown}s`}
+              aria-hidden="true"
+            >
+              <div 
+                className="replay-progress-bar-fill" 
+                style={{ width: `${((20 - replayCountdown) / 20) * 100}%` }}
+              />
             </div>
           </div>
         )}
