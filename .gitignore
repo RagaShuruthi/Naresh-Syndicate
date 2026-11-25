@@ -23,6 +23,10 @@ dist-ssr
 *.sln
 *.sw?
 
+# SQLite Temporary Files
+data/*.db-shm
+data/*.db-wal
+
 # Environment variables
 .env
 .env.production

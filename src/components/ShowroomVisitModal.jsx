@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { X, CheckCircle, Copy, Calendar, Clock, AlertCircle, Upload, ArrowRight, MapPin } from 'lucide-react';
+import { X, CheckCircle, Copy, Calendar, Clock, AlertCircle, Upload, ArrowRight, MapPin, MessageSquare } from 'lucide-react';
 import { api } from '../services/api';
 import { COMPANY_INFO } from '../data/products';
+import { buildVisitWhatsAppUrl, openWhatsApp } from '../utils/whatsapp';
 
 export default function ShowroomVisitModal({ machine, machinesList = [], isOpen, onClose, onTrackRef }) {
   const [formData, setFormData] = useState({
@@ -123,6 +124,22 @@ export default function ShowroomVisitModal({ machine, machinesList = [], isOpen,
       const res = await api.submitAppointment(formPayload);
       if (res.success) {
         setAppointmentResult(res);
+
+        // Build and launch WhatsApp message
+        const selectedMachineName = machinesList.find(m => m.id === formData.machineId)?.name || machine?.name || 'General Showroom Machinery';
+        const waUrl = res.whatsappUrl || buildVisitWhatsAppUrl({
+          referenceNo: res.referenceNo,
+          customerName: formData.customerName.trim(),
+          customerPhone: formData.customerPhone.trim(),
+          customerEmail: formData.customerEmail.trim(),
+          companyName: formData.companyName.trim(),
+          machineName: selectedMachineName,
+          visitDate: formData.visitDate,
+          timeSlot: formData.timeSlot,
+          notes: formData.notes.trim()
+        });
+
+        openWhatsApp(waUrl);
       } else {
         setError(res.message || 'Failed to submit visit request.');
       }
@@ -216,6 +233,34 @@ export default function ShowroomVisitModal({ machine, machinesList = [], isOpen,
                 <span>{copied ? 'Copied!' : 'Copy Ref'}</span>
               </button>
             </div>
+
+            {/* Direct WhatsApp Confirmation Button */}
+            {appointmentResult?.whatsappUrl && (
+              <div style={{ marginBottom: '1.5rem' }}>
+                <a 
+                  href={appointmentResult.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                  style={{
+                    backgroundColor: '#16A34A',
+                    borderColor: '#16A34A',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '0.5rem',
+                    padding: '0.75rem 1rem',
+                    fontSize: '0.9rem',
+                    fontWeight: 700,
+                    width: '100%',
+                    textDecoration: 'none'
+                  }}
+                >
+                  <MessageSquare size={17} />
+                  <span>Send / Reopen on WhatsApp (+91 99429 15099)</span>
+                </a>
+              </div>
+            )}
 
             <div style={{
               backgroundColor: '#F8FAFC',

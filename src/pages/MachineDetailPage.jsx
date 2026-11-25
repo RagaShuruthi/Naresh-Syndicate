@@ -2,12 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { 
   ArrowLeft, Calendar, Package, Check, Phone, Mail, MapPin, 
-  ShieldCheck, AlertCircle, RefreshCw, Send, CheckCircle2 
+  ShieldCheck, AlertCircle, RefreshCw, Send, CheckCircle2, MessageSquare 
 } from 'lucide-react';
 import BookingModal from '../components/BookingModal';
 import ShowroomVisitModal from '../components/ShowroomVisitModal';
 import { api } from '../services/api';
 import { COMPANY_INFO } from '../data/products';
+import { buildEnquiryWhatsAppUrl, openWhatsApp } from '../utils/whatsapp';
 
 export default function MachineDetailPage() {
   const { slug } = useParams();
@@ -25,6 +26,7 @@ export default function MachineDetailPage() {
   const [enquiryData, setEnquiryData] = useState({ name: '', phone: '', email: '', message: '' });
   const [enquirySubmitted, setEnquirySubmitted] = useState(false);
   const [enquiryLoading, setEnquiryLoading] = useState(false);
+  const [lastEnquiryUrl, setLastEnquiryUrl] = useState('');
 
   useEffect(() => {
     fetchMachineDetail();
@@ -51,20 +53,42 @@ export default function MachineDetailPage() {
 
   const handleQuickEnquiry = async (e) => {
     e.preventDefault();
-    if (!enquiryData.name || !enquiryData.phone) return;
+    if (!enquiryData.name.trim() || !enquiryData.phone.trim()) return;
 
     setEnquiryLoading(true);
     try {
-      await api.submitBooking({
+      const res = await api.submitEnquiry({
         machineId: machine.id,
-        customerName: enquiryData.name,
-        customerPhone: enquiryData.phone,
-        customerEmail: enquiryData.email || undefined,
-        notes: `Quick inquiry from product page: ${enquiryData.message || 'Pricing and availability requested.'}`
+        machineName: machine.name,
+        name: enquiryData.name.trim(),
+        phone: enquiryData.phone.trim(),
+        email: enquiryData.email || undefined,
+        message: enquiryData.message ? enquiryData.message.trim() : `Enquiry regarding ${machine.name} specifications and pricing.`
       });
+
+      const refNo = res.referenceNo || `ENQ-${Date.now().toString().slice(-6)}`;
+      const waUrl = res.whatsappUrl || buildEnquiryWhatsAppUrl({
+        referenceNo: refNo,
+        name: enquiryData.name.trim(),
+        phone: enquiryData.phone.trim(),
+        machineName: machine.name,
+        message: enquiryData.message.trim()
+      });
+
+      setLastEnquiryUrl(waUrl);
       setEnquirySubmitted(true);
+      openWhatsApp(waUrl);
     } catch (err) {
-      alert('Error submitting inquiry: ' + err.message);
+      console.warn('Backend enquiry error, opening WhatsApp directly:', err);
+      const fallbackWaUrl = buildEnquiryWhatsAppUrl({
+        name: enquiryData.name.trim(),
+        phone: enquiryData.phone.trim(),
+        machineName: machine.name,
+        message: enquiryData.message.trim()
+      });
+      setLastEnquiryUrl(fallbackWaUrl);
+      setEnquirySubmitted(true);
+      openWhatsApp(fallbackWaUrl);
     } finally {
       setEnquiryLoading(false);
     }
@@ -285,31 +309,49 @@ export default function MachineDetailPage() {
             {/* Primary Action Buttons: Book This Machine & Schedule Visit */}
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: '1rem',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+              gap: '0.75rem',
               marginBottom: '2rem'
             }}>
               <button 
                 type="button"
                 className="btn btn-primary"
-                style={{ padding: '0.85rem 1.25rem', fontSize: '0.95rem', justifyContent: 'center' }}
+                style={{ padding: '0.85rem 1.15rem', fontSize: '0.92rem', justifyContent: 'center' }}
                 disabled={machine.availability === 'Unavailable'}
                 onClick={() => setShowBookingModal(true)}
                 id="detailBookBtn"
               >
-                <Package size={18} />
-                <span>Book This Machine</span>
+                <Package size={17} />
+                <span>Book / Add to Cart</span>
+              </button>
+
+              <button 
+                type="button"
+                className="btn btn-secondary"
+                style={{ padding: '0.85rem 1.15rem', fontSize: '0.92rem', justifyContent: 'center', border: '1px solid #16A34A', color: '#16A34A', backgroundColor: '#F0FDF4' }}
+                onClick={() => {
+                  const waUrl = buildEnquiryWhatsAppUrl({
+                    name: 'Customer',
+                    phone: 'Website Visitor',
+                    machineName: machine.name,
+                    message: `Hello Naresh Syndicate, I want to enquire about ${machine.name} (Model: ${machine.model_no || machine.id}). Please share pricing and factory availability.`
+                  });
+                  openWhatsApp(waUrl);
+                }}
+              >
+                <MessageSquare size={17} color="#16A34A" />
+                <span>WhatsApp Enquiry</span>
               </button>
 
               <button 
                 type="button"
                 className="btn btn-outline-navy"
-                style={{ padding: '0.85rem 1.25rem', fontSize: '0.95rem', justifyContent: 'center' }}
+                style={{ padding: '0.85rem 1.15rem', fontSize: '0.92rem', justifyContent: 'center' }}
                 onClick={() => setShowVisitModal(true)}
                 id="detailVisitBtn"
               >
-                <Calendar size={18} />
-                <span>Schedule Showroom Visit</span>
+                <Calendar size={17} />
+                <span>Schedule Visit</span>
               </button>
             </div>
 
@@ -351,18 +393,54 @@ export default function MachineDetailPage() {
               </p>
 
               {enquirySubmitted ? (
-                <div style={{ textAlign: 'center', padding: '1rem', color: '#16A34A' }}>
-                  <CheckCircle2 size={36} style={{ margin: '0 auto 0.5rem auto' }} />
-                  <div style={{ fontWeight: 700 }}>Inquiry Submitted!</div>
-                  <div style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
-                    Our sales team will contact you shortly.
+                <div style={{ textAlign: 'center', padding: '1.5rem 1rem' }}>
+                  <CheckCircle2 size={40} style={{ margin: '0 auto 0.5rem auto', color: '#16A34A' }} />
+                  <div style={{ fontWeight: 700, color: 'var(--primary-navy)', fontSize: '1.1rem', marginBottom: '0.25rem' }}>
+                    Enquiry Details Dispatched!
                   </div>
+                  <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '1.25rem', lineHeight: 1.5 }}>
+                    Your contact details for <strong>{machine.name}</strong> have been sent to our sales desk.
+                  </div>
+                  {lastEnquiryUrl && (
+                    <a 
+                      href={lastEnquiryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-primary"
+                      style={{
+                        backgroundColor: '#16A34A',
+                        borderColor: '#16A34A',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '0.5rem',
+                        padding: '0.65rem 1rem',
+                        fontSize: '0.85rem',
+                        marginBottom: '0.75rem',
+                        width: '100%'
+                      }}
+                    >
+                      <MessageSquare size={16} />
+                      <span>Send / Reopen on WhatsApp</span>
+                    </a>
+                  )}
+                  <button 
+                    type="button"
+                    className="btn btn-secondary"
+                    style={{ width: '100%', fontSize: '0.85rem' }}
+                    onClick={() => {
+                      setEnquirySubmitted(false);
+                      setEnquiryData({ name: '', phone: '', email: '', message: '' });
+                    }}
+                  >
+                    Send Another Question
+                  </button>
                 </div>
               ) : (
                 <form onSubmit={handleQuickEnquiry}>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '0.75rem' }}>
                     <input 
-                      type="text"
+                      type="text" 
                       required
                       placeholder="Your Name *"
                       value={enquiryData.name}
@@ -370,7 +448,7 @@ export default function MachineDetailPage() {
                       style={{ padding: '0.6rem 0.75rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-medium)', fontSize: '0.85rem' }}
                     />
                     <input 
-                      type="tel"
+                      type="tel" 
                       required
                       placeholder="Phone / WhatsApp *"
                       value={enquiryData.phone}
@@ -389,12 +467,12 @@ export default function MachineDetailPage() {
 
                   <button 
                     type="submit" 
-                    className="btn btn-secondary" 
-                    style={{ width: '100%', padding: '0.65rem', justifyContent: 'center' }}
+                    className="btn btn-primary" 
+                    style={{ width: '100%', padding: '0.65rem', justifyContent: 'center', display: 'flex', alignItems: 'center', gap: '0.5rem' }}
                     disabled={enquiryLoading}
                   >
-                    <Send size={15} />
-                    <span>{enquiryLoading ? 'Submitting...' : 'Send Direct Inquiry'}</span>
+                    <MessageSquare size={15} />
+                    <span>{enquiryLoading ? 'Submitting & Opening WhatsApp...' : 'Submit Enquiry & Send to WhatsApp'}</span>
                   </button>
                 </form>
               )}

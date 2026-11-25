@@ -103,9 +103,31 @@ router.post('/', rateLimiter({ windowMs: 60 * 1000, max: 10, message: 'Too many 
       console.warn('[NOTIFICATION BACKGROUND ERROR]', err.message);
     });
 
+    const ownerPhone = (process.env.OWNER_PHONE || '919942915099').replace(/[^0-9]/g, '');
+    const waBookingText = [
+      `*NEW MACHINE ORDER / CART BOOKING*`,
+      `--------------------------------------------`,
+      `*Booking Ref:* ${referenceNo}`,
+      `*Machine:* ${machine.name}`,
+      `*Quantity:* ${qty} unit(s)`,
+      ``,
+      `*Customer Details:*`,
+      `• *Name:* ${fullBooking.customer_name}`,
+      `• *Phone:* ${fullBooking.customer_phone}`,
+      fullBooking.customer_email ? `• *Email:* ${fullBooking.customer_email}` : null,
+      fullBooking.company_name ? `• *Company:* ${fullBooking.company_name}` : null,
+      fullBooking.preferred_date ? `• *Target Date:* ${fullBooking.preferred_date}` : null,
+      fullBooking.notes ? `• *Notes:* ${fullBooking.notes}` : null,
+      `--------------------------------------------`,
+      `_Sent via Naresh & Naresh Syndicate Website_`
+    ].filter(Boolean).join('\n');
+
+    const whatsappUrl = `https://wa.me/${ownerPhone}?text=${encodeURIComponent(waBookingText)}`;
+
     res.status(201).json({
       success: true,
       referenceNo,
+      whatsappUrl,
       message: 'Booking request registered successfully. Our Tirupur sales desk will review and contact you.',
       booking: fullBooking
     });

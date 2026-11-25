@@ -125,6 +125,18 @@ export const api = {
     return request(`/appointments/track/${encodeURIComponent(referenceNo)}`);
   },
 
+  // Customer Machinery Enquiries
+  submitEnquiry: (enquiryData) => {
+    return request('/enquiries', {
+      method: 'POST',
+      body: JSON.stringify(enquiryData)
+    });
+  },
+
+  trackEnquiry: (referenceNo) => {
+    return request(`/enquiries/track/${encodeURIComponent(referenceNo)}`);
+  },
+
   // ==========================================
   // ADMIN AUTHENTICATION
   // ==========================================

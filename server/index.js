@@ -13,6 +13,7 @@ import machinesRoutes from './routes/machines.js';
 import categoriesRoutes from './routes/categories.js';
 import bookingsRoutes from './routes/bookings.js';
 import appointmentsRoutes from './routes/appointments.js';
+import enquiriesRoutes from './routes/enquiries.js';
 import adminRoutes from './routes/admin.js';
 
 // Load environment variables
@@ -67,6 +68,7 @@ app.use('/api/machines', machinesRoutes);
 app.use('/api/categories', categoriesRoutes);
 app.use('/api/bookings', bookingsRoutes);
 app.use('/api/appointments', appointmentsRoutes);
+app.use('/api/enquiries', enquiriesRoutes);
 app.use('/api/admin', adminRoutes);
 
 // Centralized error handling

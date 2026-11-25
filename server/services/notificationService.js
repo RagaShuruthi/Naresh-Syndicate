@@ -161,6 +161,15 @@ Phone: ${OWNER_PHONE} | Email: ${OWNER_EMAIL}`;
       referenceNo: booking.reference_no
     });
   }
+
+  // 4. Owner WhatsApp notification with complete customer details
+  const ownerWaBody = `*NEW MACHINE BOOKING / CART ORDER*\nRef: *${booking.reference_no}*\nMachine: *${booking.machine_name}*\nQty: ${booking.quantity || 1}\nCustomer: *${booking.customer_name}*\nPhone: *${booking.customer_phone}*${booking.customer_email ? `\nEmail: ${booking.customer_email}` : ''}${booking.company_name ? `\nCompany: ${booking.company_name}` : ''}${booking.preferred_date ? `\nTarget Date: ${booking.preferred_date}` : ''}${booking.notes ? `\nNotes: ${booking.notes}` : ''}`;
+  await logAndDispatchNotification({
+    channel: 'whatsapp',
+    recipient: OWNER_PHONE,
+    body: ownerWaBody,
+    referenceNo: booking.reference_no
+  });
 }
 
 export async function notifyBookingStatusChange(booking, newStatus, internalNote = '') {
@@ -266,6 +275,58 @@ Phone: ${OWNER_PHONE}`;
       recipient: appointment.customer_phone,
       body: waBody,
       referenceNo: appointment.reference_no
+    });
+  }
+
+  // Owner WhatsApp notification with appointment details
+  const ownerWaBody = `*NEW SHOWROOM VISIT REQUEST*\nRef: *${appointment.reference_no}*\nDate: *${appointment.visit_date}* at *${appointment.time_slot}*\nMachine: *${appointment.machine_name || 'Showroom Visit'}*\nCustomer: *${appointment.customer_name}*\nPhone: *${appointment.customer_phone}*${appointment.company_name ? `\nCompany: ${appointment.company_name}` : ''}`;
+  await logAndDispatchNotification({
+    channel: 'whatsapp',
+    recipient: OWNER_PHONE,
+    body: ownerWaBody,
+    referenceNo: appointment.reference_no
+  });
+}
+
+// Enquiry Notifications
+export async function notifyNewEnquiry(enquiry) {
+  // 1. Owner Email Notification
+  const ownerSubject = `[NEW ENQUIRY] ${enquiry.reference_no} - ${enquiry.name} (${enquiry.machine_name || 'General'})`;
+  const ownerBody = `New Customer Machinery Enquiry Received!
+
+Reference: ${enquiry.reference_no}
+Customer Name: ${enquiry.name}
+Phone: ${enquiry.phone}
+Email: ${enquiry.email || 'N/A'}
+Machine / Interest: ${enquiry.machine_name || 'General Inquiry'}
+Message / Requirements: ${enquiry.message || 'None'}
+Timestamp: ${enquiry.created_at || new Date().toISOString()}`;
+
+  await logAndDispatchNotification({
+    channel: 'email',
+    recipient: OWNER_EMAIL,
+    subject: ownerSubject,
+    body: ownerBody,
+    referenceNo: enquiry.reference_no
+  });
+
+  // 2. Owner WhatsApp Notification with full customer details
+  const ownerWaBody = `*NEW CUSTOMER ENQUIRY - NARESH SYNDICATES*\nRef: *${enquiry.reference_no}*\nCustomer: *${enquiry.name}*\nPhone: *${enquiry.phone}*${enquiry.email ? `\nEmail: ${enquiry.email}` : ''}\nMachine: *${enquiry.machine_name || 'General'}*${enquiry.message ? `\nMessage: ${enquiry.message}` : ''}`;
+  await logAndDispatchNotification({
+    channel: 'whatsapp',
+    recipient: OWNER_PHONE,
+    body: ownerWaBody,
+    referenceNo: enquiry.reference_no
+  });
+
+  // 3. Customer WhatsApp Notification (acknowledgement)
+  if (enquiry.phone) {
+    const custWaBody = `Hello ${enquiry.name}, thank you for contacting Naresh & Naresh Syndicate, Tirupur (Ref: *${enquiry.reference_no}*). We have received your enquiry regarding *${enquiry.machine_name || 'garment machinery'}*. Our sales team will get back to you shortly.`;
+    await logAndDispatchNotification({
+      channel: 'whatsapp',
+      recipient: enquiry.phone,
+      body: custWaBody,
+      referenceNo: enquiry.reference_no
     });
   }
 }

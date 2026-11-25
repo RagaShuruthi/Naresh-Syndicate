@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowRight, Calendar, Package, Eye, Check } from 'lucide-react';
+import { ArrowRight, Calendar, Package, Eye, Check, MessageSquare } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { buildEnquiryWhatsAppUrl, openWhatsApp } from '../utils/whatsapp';
 
 export default function ProductCard({ product, onBookMachine, onScheduleVisit, onQuickSpecs }) {
   const isAvailable = product.availability === 'Available';
@@ -72,25 +73,44 @@ export default function ProductCard({ product, onBookMachine, onScheduleVisit, o
 
         {/* Action Buttons: View Details, Book This Machine, Schedule Visit */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', marginTop: 'auto' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.45rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.35rem' }}>
             <Link 
               to={`/machines/${product.slug || product.id}`}
               className="btn btn-secondary" 
-              style={{ padding: '0.45rem 0.65rem', fontSize: '0.8rem', justifyContent: 'center' }}
+              style={{ padding: '0.45rem 0.35rem', fontSize: '0.78rem', justifyContent: 'center' }}
             >
-              <Eye size={14} />
+              <Eye size={13} />
               <span>Details</span>
             </Link>
 
             <button 
               type="button"
               className="btn btn-outline-navy"
-              style={{ padding: '0.45rem 0.65rem', fontSize: '0.8rem', justifyContent: 'center' }}
+              style={{ padding: '0.45rem 0.35rem', fontSize: '0.78rem', justifyContent: 'center' }}
               onClick={() => onScheduleVisit && onScheduleVisit(product)}
               title="Book Showroom Inspection"
             >
-              <Calendar size={14} />
+              <Calendar size={13} />
               <span>Visit</span>
+            </button>
+
+            <button 
+              type="button"
+              className="btn btn-secondary"
+              style={{ padding: '0.45rem 0.35rem', fontSize: '0.78rem', justifyContent: 'center', borderColor: '#16A34A', color: '#16A34A', backgroundColor: '#F0FDF4' }}
+              onClick={() => {
+                const url = buildEnquiryWhatsAppUrl({
+                  name: 'Customer',
+                  phone: 'Direct Inquiry',
+                  machineName: product.name,
+                  message: `Hello Naresh Syndicate, I want to enquire about ${product.name} (${product.model_no || product.id}). Please share best pricing and availability.`
+                });
+                openWhatsApp(url);
+              }}
+              title="Enquire on WhatsApp"
+            >
+              <MessageSquare size={13} color="#16A34A" />
+              <span>Chat</span>
             </button>
           </div>
 
@@ -101,13 +121,16 @@ export default function ProductCard({ product, onBookMachine, onScheduleVisit, o
               width: '100%', 
               padding: '0.55rem 0.85rem', 
               fontSize: '0.825rem',
-              justifyContent: 'center'
+              justifyContent: 'center',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.4rem'
             }}
             disabled={product.availability === 'Unavailable'}
             onClick={() => onBookMachine && onBookMachine(product)}
           >
             <Package size={15} />
-            <span>{product.availability === 'Unavailable' ? 'Currently Unavailable' : 'Book This Machine'}</span>
+            <span>{product.availability === 'Unavailable' ? 'Currently Unavailable' : 'Book Machine / Add to Cart'}</span>
           </button>
         </div>
       </div>

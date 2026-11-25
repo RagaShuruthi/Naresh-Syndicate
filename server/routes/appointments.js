@@ -138,9 +138,31 @@ router.post('/', rateLimiter({ windowMs: 60 * 1000, max: 10, message: 'Too many 
         console.warn('[NOTIFICATION BACKGROUND ERROR]', e.message);
       });
 
+      const ownerPhone = (process.env.OWNER_PHONE || '919942915099').replace(/[^0-9]/g, '');
+      const waVisitText = [
+        `*SHOWROOM VISIT APPOINTMENT*`,
+        `--------------------------------------------`,
+        `*Appointment Ref:* ${referenceNo}`,
+        `*Scheduled Date:* ${visitDate}`,
+        `*Time Slot:* ${timeSlot}`,
+        `*Machine to Inspect:* ${machineName || 'General Showroom Machinery'}`,
+        ``,
+        `*Visitor Details:*`,
+        `• *Name:* ${fullAppointment.customer_name}`,
+        `• *Phone:* ${fullAppointment.customer_phone}`,
+        fullAppointment.customer_email ? `• *Email:* ${fullAppointment.customer_email}` : null,
+        fullAppointment.company_name ? `• *Company:* ${fullAppointment.company_name}` : null,
+        fullAppointment.notes ? `• *Notes:* ${fullAppointment.notes}` : null,
+        `--------------------------------------------`,
+        `_Sent via Naresh & Naresh Syndicate Website_`
+      ].filter(Boolean).join('\n');
+
+      const whatsappUrl = `https://wa.me/${ownerPhone}?text=${encodeURIComponent(waVisitText)}`;
+
       res.status(201).json({
         success: true,
         referenceNo,
+        whatsappUrl,
         message: 'Showroom visit request registered successfully. Our team will confirm your slot shortly.',
         appointment: fullAppointment
       });

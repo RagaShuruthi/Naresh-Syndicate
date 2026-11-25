@@ -1,9 +1,60 @@
-import React from 'react';
-import { X, Check, Phone, MessageSquare, ArrowRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { X, Check, Phone, MessageSquare, ArrowRight, Send, CheckCircle } from 'lucide-react';
 import { COMPANY_INFO } from '../data/products';
+import { api } from '../services/api';
+import { buildEnquiryWhatsAppUrl, openWhatsApp } from '../utils/whatsapp';
 
 export default function ProductDetailModal({ product, onClose, onEnquire }) {
+  const [showWaForm, setShowWaForm] = useState(false);
+  const [waData, setWaData] = useState({ name: '', phone: '', message: '' });
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
   if (!product) return null;
+
+  const handleWaSubmit = async (e) => {
+    e.preventDefault();
+    if (!waData.name.trim() || !waData.phone.trim()) {
+      alert('Please enter your Name and WhatsApp Number.');
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const res = await api.submitEnquiry({
+        machineId: product.id,
+        machineName: product.name,
+        name: waData.name.trim(),
+        phone: waData.phone.trim(),
+        message: waData.message.trim() || `Inquiry regarding specifications and best price for ${product.name}.`
+      });
+
+      const refNo = res.referenceNo || `ENQ-${Date.now().toString().slice(-6)}`;
+      const waUrl = res.whatsappUrl || buildEnquiryWhatsAppUrl({
+        referenceNo: refNo,
+        name: waData.name.trim(),
+        phone: waData.phone.trim(),
+        machineName: product.name,
+        message: waData.message.trim()
+      });
+
+      setSubmitted(true);
+      openWhatsApp(waUrl);
+    } catch (err) {
+      console.warn('Backend error, sending directly to WhatsApp:', err);
+      const fallbackWaUrl = buildEnquiryWhatsAppUrl({
+        name: waData.name.trim(),
+        phone: waData.phone.trim(),
+        machineName: product.name,
+        message: waData.message.trim()
+      });
+      setSubmitted(true);
+      openWhatsApp(fallbackWaUrl);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div 
@@ -46,7 +97,9 @@ export default function ProductDetailModal({ product, onClose, onEnquire }) {
             padding: '0.5rem',
             borderRadius: 'var(--radius-full)',
             backgroundColor: 'var(--bg-light)',
-            color: 'var(--primary-navy)'
+            color: 'var(--primary-navy)',
+            cursor: 'pointer',
+            border: 'none'
           }}
           aria-label="Close modal"
         >
@@ -93,6 +146,67 @@ export default function ProductDetailModal({ product, onClose, onEnquire }) {
               ))}
             </div>
 
+            {/* Quick WhatsApp Details Form if toggled */}
+            {showWaForm ? (
+              <div style={{ backgroundColor: '#F0FDF4', border: '1px solid #BBF7D0', padding: '1.25rem', borderRadius: 'var(--radius-sm)', marginBottom: '1rem' }}>
+                {submitted ? (
+                  <div style={{ textAlign: 'center', color: '#16A34A' }}>
+                    <CheckCircle size={32} style={{ margin: '0 auto 0.5rem auto' }} />
+                    <div style={{ fontWeight: 700 }}>WhatsApp Chat Opened!</div>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
+                      Your enquiry details for {product.name} have been dispatched to our sales team.
+                    </div>
+                  </div>
+                ) : (
+                  <form onSubmit={handleWaSubmit}>
+                    <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#166534', marginBottom: '0.5rem' }}>
+                      Enquire on WhatsApp with Your Details:
+                    </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                      <input 
+                        type="text"
+                        required
+                        placeholder="Your Name *"
+                        value={waData.name}
+                        onChange={(e) => setWaData({ ...waData, name: e.target.value })}
+                        style={{ padding: '0.5rem', fontSize: '0.825rem', borderRadius: '4px', border: '1px solid #86EFAC' }}
+                      />
+                      <input 
+                        type="tel"
+                        required
+                        placeholder="Phone / WhatsApp *"
+                        value={waData.phone}
+                        onChange={(e) => setWaData({ ...waData, phone: e.target.value })}
+                        style={{ padding: '0.5rem', fontSize: '0.825rem', borderRadius: '4px', border: '1px solid #86EFAC' }}
+                      />
+                    </div>
+                    <button 
+                      type="submit"
+                      disabled={loading}
+                      style={{
+                        width: '100%',
+                        backgroundColor: '#16A34A',
+                        color: '#FFFFFF',
+                        border: 'none',
+                        padding: '0.6rem',
+                        borderRadius: '4px',
+                        fontWeight: 700,
+                        fontSize: '0.85rem',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '0.4rem'
+                      }}
+                    >
+                      <MessageSquare size={16} />
+                      <span>{loading ? 'Opening WhatsApp...' : 'Send Details to Dealer WhatsApp'}</span>
+                    </button>
+                  </form>
+                )}
+              </div>
+            ) : null}
+
             <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
               <button 
                 className="btn btn-primary"
@@ -101,20 +215,32 @@ export default function ProductDetailModal({ product, onClose, onEnquire }) {
                   if (onEnquire) onEnquire(product);
                 }}
               >
-                <span>Request Price Quotation</span>
+                <span>Book Machine / Add to Cart</span>
                 <ArrowRight size={16} />
               </button>
 
-              <a 
-                href={`https://wa.me/919942915099?text=${encodeURIComponent(`Hello Naresh Syndicate, I would like to get specifications and pricing for the ${product.name}.`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button 
+                type="button"
                 className="btn btn-secondary"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
+                onClick={() => {
+                  if (showWaForm) {
+                    // Direct click opens with default message if already toggled or clicked
+                    const url = buildEnquiryWhatsAppUrl({
+                      name: waData.name.trim() || 'Customer',
+                      phone: waData.phone.trim() || 'Enquiry',
+                      machineName: product.name,
+                      message: `Hello Naresh Syndicate, I would like to get specifications and pricing for ${product.name}.`
+                    });
+                    openWhatsApp(url);
+                  } else {
+                    setShowWaForm(true);
+                  }
+                }}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', border: '1px solid #16A34A', color: '#16A34A', backgroundColor: '#F0FDF4' }}
               >
                 <MessageSquare size={16} color="#16A34A" />
                 <span>WhatsApp Enquiry</span>
-              </a>
+              </button>
             </div>
           </div>
         </div>

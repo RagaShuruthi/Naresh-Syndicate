@@ -1032,6 +1032,78 @@ router.post('/notifications/:id/retry', async (req, res) => {
 });
 
 // ==========================================
+// 6b. ENQUIRIES
+// ==========================================
+
+// GET /api/admin/enquiries
+router.get('/enquiries', (req, res) => {
+  try {
+    const { status = 'all', search = '', page = 1, limit = 20 } = req.query;
+    const pageNum = Math.max(1, parseInt(page, 10) || 1);
+    const limitNum = Math.min(100, Math.max(1, parseInt(limit, 10) || 20));
+    const offset = (pageNum - 1) * limitNum;
+
+    const conditions = [];
+    const params = [];
+
+    if (status && status !== 'all') {
+      conditions.push('status = ?');
+      params.push(status);
+    }
+
+    if (search.trim()) {
+      conditions.push('(reference_no LIKE ? OR name LIKE ? OR phone LIKE ? OR machine_name LIKE ?)');
+      const term = `%${search.trim()}%`;
+      params.push(term, term, term, term);
+    }
+
+    const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+    const totalCount = db.prepare(`SELECT COUNT(*) as total FROM enquiries ${whereClause}`).get(...params).total;
+
+    const enquiries = db.prepare(`
+      SELECT * FROM enquiries 
+      ${whereClause} 
+      ORDER BY created_at DESC 
+      LIMIT ? OFFSET ?
+    `).all(...params, limitNum, offset);
+
+    res.json({
+      success: true,
+      enquiries,
+      pagination: {
+        page: pageNum,
+        limit: limitNum,
+        totalCount,
+        totalPages: Math.ceil(totalCount / limitNum)
+      }
+    });
+  } catch (err) {
+    console.error('Error listing enquiries:', err);
+    res.status(500).json({ success: false, message: 'Failed to retrieve enquiries.' });
+  }
+});
+
+// PATCH /api/admin/enquiries/:id/status
+router.patch('/enquiries/:id/status', (req, res) => {
+  try {
+    const { status, internalNotes } = req.body;
+    const now = new Date().toISOString();
+    db.prepare(`
+      UPDATE enquiries SET
+        status = COALESCE(?, status),
+        internal_notes = COALESCE(?, internal_notes),
+        updated_at = ?
+      WHERE id = ?
+    `).run(status || null, internalNotes || null, now, req.params.id);
+
+    res.json({ success: true, message: 'Enquiry updated successfully.' });
+  } catch (err) {
+    console.error('Error updating enquiry status:', err);
+    res.status(500).json({ success: false, message: 'Failed to update enquiry status.' });
+  }
+});
+
+// ==========================================
 // 7. AUDIT LOGS
 // ==========================================
 

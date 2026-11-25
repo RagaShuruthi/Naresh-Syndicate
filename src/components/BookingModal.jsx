@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { X, CheckCircle, Copy, Clock, AlertCircle, ShieldCheck, ArrowRight, Package } from 'lucide-react';
+import { X, CheckCircle, Copy, Clock, AlertCircle, ShieldCheck, ArrowRight, Package, MessageSquare } from 'lucide-react';
 import { api } from '../services/api';
+import { buildBookingWhatsAppUrl, openWhatsApp } from '../utils/whatsapp';
 
 export default function BookingModal({ machine, isOpen, onClose, onTrackRef }) {
   const [formData, setFormData] = useState({
@@ -18,6 +19,7 @@ export default function BookingModal({ machine, isOpen, onClose, onTrackRef }) {
   const [error, setError] = useState('');
   const [bookingResult, setBookingResult] = useState(null);
   const [copied, setCopied] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState('');
 
   useEffect(() => {
     if (isOpen) {
@@ -71,6 +73,25 @@ export default function BookingModal({ machine, isOpen, onClose, onTrackRef }) {
 
       if (res.success) {
         setBookingResult(res);
+
+        // Build WhatsApp URL with complete customer details
+        const waUrl = res.whatsappUrl || buildBookingWhatsAppUrl({
+          referenceNo: res.referenceNo,
+          machineName: machine.name,
+          modelNo: machine.model_no || machine.id,
+          quantity: parseInt(formData.quantity, 10) || 1,
+          customerName: formData.customerName.trim(),
+          customerPhone: formData.customerPhone.trim(),
+          customerEmail: formData.customerEmail.trim(),
+          companyName: formData.companyName.trim(),
+          preferredDate: formData.preferredDate,
+          notes: formData.notes.trim()
+        });
+
+        setWhatsappUrl(waUrl);
+
+        // Automatically launch WhatsApp with customer details
+        openWhatsApp(waUrl);
       } else {
         setError(res.message || 'Failed to submit booking request.');
       }
@@ -163,6 +184,37 @@ export default function BookingModal({ machine, isOpen, onClose, onTrackRef }) {
               </button>
             </div>
 
+            {/* WhatsApp Direct Action Button */}
+            {whatsappUrl && (
+              <div style={{ marginBottom: '1.5rem' }}>
+                <a 
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                  style={{
+                    backgroundColor: '#16A34A',
+                    borderColor: '#16A34A',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '0.5rem',
+                    padding: '0.8rem 1.25rem',
+                    fontSize: '0.95rem',
+                    fontWeight: 700,
+                    width: '100%',
+                    textDecoration: 'none'
+                  }}
+                >
+                  <MessageSquare size={18} />
+                  <span>Send / Reopen Order on WhatsApp (+91 99429 15099)</span>
+                </a>
+                <span style={{ fontSize: '0.75rem', color: '#16A34A', display: 'block', marginTop: '0.35rem', fontWeight: 600 }}>
+                  ✓ WhatsApp chat prepared with your complete customer & machine details
+                </span>
+              </div>
+            )}
+
             <div style={{
               backgroundColor: '#EFF6FF',
               border: '1px solid #BFDBFE',
@@ -205,12 +257,12 @@ export default function BookingModal({ machine, isOpen, onClose, onTrackRef }) {
         ) : (
           <div>
             <div style={{ marginBottom: '1.25rem' }}>
-              <span className="section-badge" style={{ marginBottom: '0.5rem' }}>Direct Commercial Booking</span>
+              <span className="section-badge" style={{ marginBottom: '0.5rem' }}>Order / Booking Enquiry</span>
               <h3 style={{ fontSize: '1.5rem', color: 'var(--primary-navy)', marginBottom: '0.25rem' }}>
-                Book This Machine
+                Book This Machine / Add to Cart
               </h3>
               <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>
-                Submit your machinery reservation request. Our Tirupur commercial team will review inventory and contact you for delivery planning.
+                Submit your machinery reservation request. Your details will be sent directly to our WhatsApp support desk for instant quotation and order confirmation.
               </p>
             </div>
 
@@ -372,15 +424,15 @@ export default function BookingModal({ machine, isOpen, onClose, onTrackRef }) {
               <button 
                 type="submit" 
                 className="btn btn-primary"
-                style={{ width: '100%', padding: '0.85rem' }}
+                style={{ width: '100%', padding: '0.85rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
                 disabled={loading}
               >
                 {loading ? (
-                  <span>Registering Request...</span>
+                  <span>Registering & Opening WhatsApp...</span>
                 ) : (
                   <>
-                    <Package size={17} />
-                    <span>Confirm & Generate Booking Reference</span>
+                    <MessageSquare size={17} />
+                    <span>Confirm Booking & Send to WhatsApp</span>
                   </>
                 )}
               </button>
