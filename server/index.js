@@ -72,14 +72,16 @@ app.use('/api/enquiries', enquiriesRoutes);
 app.use('/api/admin', adminRoutes);
 
 // Centralized error handling
-app.use((err, req, res, next) => {
-  console.error('[UNHANDLED SERVER ERROR]', err);
-  const status = err.status || 500;
-  res.status(status).json({
-    success: false,
-    message: err.message || 'Internal server error occurred.'
-  });
-});
+
+// Serve React/Vite production frontend
+const distDir = path.resolve(__dirname, '../dist');
+
+if (fs.existsSync(distDir)) {
+  app.use(express.static(distDir));
+  console.log('[FRONTEND] Serving production build from:', distDir);
+} else {
+  console.warn('[FRONTEND] dist directory not found:', distDir);
+}
 
 // 404 for undefined API endpoints
 app.use('/api', (req, res) => {
@@ -89,9 +91,33 @@ app.use('/api', (req, res) => {
   });
 });
 
+// React Router SPA fallback
+app.use((req, res, next) => {
+  if (req.method !== 'GET' || !req.accepts('html')) {
+    return next();
+  }
+
+  res.sendFile(path.join(distDir, 'index.html'), (err) => {
+    if (err) next(err);
+  });
+});
+
+// Centralized error handling (keep this last)
+app.use((err, req, res, next) => {
+  console.error('[UNHANDLED SERVER ERROR]', err);
+
+  const status = err.status || 500;
+
+  res.status(status).json({
+    success: false,
+    message: err.message || 'Internal server error occurred.'
+  });
+});
+
+
 // Start listener only if run as main script (not imported in test runner)
-const isTestRunner = process.env.NODE_ENV === 'test' || 
-  process.argv.some(arg => arg.includes('test')) || 
+const isTestRunner = process.env.NODE_ENV === 'test' ||
+  process.argv.some(arg => arg.includes('test')) ||
   process.env.npm_lifecycle_event === 'test';
 
 if (!isTestRunner) {
