@@ -226,16 +226,6 @@ export default function CinematicTailoringHero({ onExploreClick, onScheduleVisit
                   <Calendar size={17} color="#DC2626" />
                   <span>Schedule a Visit</span>
                 </button>
-
-                <button 
-                  className="btn-hero-replay"
-                  onClick={handleReplayVideo}
-                  id="heroReplayBtn"
-                  title={`Watch animated video again (auto-replays in ${replayCountdown}s)`}
-                >
-                  <RotateCcw size={15} color="#DC2626" />
-                  <span>Replay Video ({replayCountdown}s)</span>
-                </button>
               </div>
             </div>
 
