@@ -63,10 +63,14 @@ router.post('/', rateLimiter({ windowMs: 60 * 1000, max: 10, message: 'Too many 
       }
 
       // Verify machine if specified
+      let resolvedMachineId = null;
       let machineName = 'General Showroom Machinery';
       if (machineId && machineId !== 'general') {
-        const m = db.prepare('SELECT name FROM machines WHERE id = ?').get(machineId);
-        if (m) machineName = m.name;
+        const m = db.prepare('SELECT id, name FROM machines WHERE id = ?').get(machineId);
+        if (m) {
+          resolvedMachineId = m.id;
+          machineName = m.name;
+        }
       }
 
       const referenceNo = generateReferenceNumber('GMA');
@@ -90,7 +94,7 @@ router.post('/', rateLimiter({ windowMs: 60 * 1000, max: 10, message: 'Too many 
 
       const result = insertStmt.run(
         referenceNo,
-        machineId || null,
+        resolvedMachineId,
         machineName,
         customerName.trim(),
         customerPhone.trim(),
@@ -119,7 +123,7 @@ router.post('/', rateLimiter({ windowMs: 60 * 1000, max: 10, message: 'Too many 
       const fullAppointment = {
         id: appointmentId,
         reference_no: referenceNo,
-        machine_id: machineId || null,
+        machine_id: resolvedMachineId,
         machine_name: machineName,
         customer_name: customerName.trim(),
         customer_phone: customerPhone.trim(),
