@@ -9,9 +9,11 @@ import ShowroomVisitModal from '../components/ShowroomVisitModal';
 import { api } from '../services/api';
 import { COMPANY_INFO } from '../data/products';
 import { buildEnquiryWhatsAppUrl, openWhatsApp } from '../utils/whatsapp';
+import { useCart } from '../context/CartContext';
 
 export default function MachineDetailPage() {
   const { slug } = useParams();
+  const { addToCart } = useCart();
 
   const [machine, setMachine] = useState(null);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
@@ -318,11 +320,11 @@ export default function MachineDetailPage() {
                 className="btn btn-primary"
                 style={{ padding: '0.85rem 1.15rem', fontSize: '0.92rem', justifyContent: 'center' }}
                 disabled={machine.availability === 'Unavailable'}
-                onClick={() => setShowBookingModal(true)}
+                onClick={() => addToCart(machine, 1)}
                 id="detailBookBtn"
               >
                 <Package size={17} />
-                <span>Book / Add to Cart</span>
+                <span>Add to Cart</span>
               </button>
 
               <button 

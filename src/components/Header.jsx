@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight, ShoppingCart } from 'lucide-react';
 import { COMPANY_INFO } from '../data/products';
+import { useCart } from '../context/CartContext';
 import '../styles/header.css';
 
 export default function Header({ onOpenShowroomModal }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const { totalItems, openCart } = useCart();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -110,8 +112,47 @@ export default function Header({ onOpenShowroomModal }) {
             </ul>
           </nav>
 
-          {/* Action Button: Enquire Now & Mobile Menu Toggle */}
+          {/* Action Button: Cart, Enquire Now & Mobile Menu Toggle */}
           <div className="header-actions">
+            <button
+              type="button"
+              onClick={openCart}
+              aria-label="Open Enquiry Cart"
+              id="headerCartBtn"
+              style={{
+                position: 'relative',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                padding: '0.55rem 0.85rem',
+                borderRadius: '8px',
+                border: '1px solid #CBD5E1',
+                backgroundColor: '#FFFFFF',
+                color: '#0F172A',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                cursor: 'pointer',
+              }}
+            >
+              <ShoppingCart size={17} />
+              <span>Cart</span>
+              {totalItems > 0 && (
+                <span
+                  style={{
+                    backgroundColor: '#16A34A',
+                    color: '#FFFFFF',
+                    borderRadius: '999px',
+                    padding: '0.1rem 0.45rem',
+                    fontSize: '0.72rem',
+                    fontWeight: 800,
+                    lineHeight: 1.2,
+                  }}
+                >
+                  {totalItems}
+                </span>
+              )}
+            </button>
+
             <button 
               className="btn btn-primary"
               onClick={() => onOpenShowroomModal ? onOpenShowroomModal() : navigate('/contact')}

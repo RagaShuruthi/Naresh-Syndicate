@@ -1,7 +1,7 @@
 import db from '../db/database.js';
 
 const OWNER_EMAIL = process.env.OWNER_EMAIL || 'Mail@nareshsyndicate.com';
-const OWNER_PHONE = process.env.OWNER_PHONE || '+919942915099';
+const OWNER_PHONE = process.env.OWNER_PHONE || '+918946011364';
 
 export async function logAndDispatchNotification({ channel, recipient, subject, body, referenceNo }) {
   const now = new Date().toISOString();

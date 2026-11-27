@@ -5,7 +5,7 @@ import { generateReferenceNumber } from '../services/availabilityService.js';
 import { notifyNewEnquiry } from '../services/notificationService.js';
 
 const router = express.Router();
-const OWNER_PHONE = process.env.OWNER_PHONE || '919942915099';
+const OWNER_PHONE = process.env.OWNER_PHONE || '918946011364';
 
 // POST /api/enquiries - Submit customer machinery enquiry
 router.post('/', rateLimiter({ windowMs: 60 * 1000, max: 15, message: 'Too many enquiry requests. Please wait a moment.' }), async (req, res) => {

@@ -1,7 +1,7 @@
 // WhatsApp Integration Utilities for Naresh & Naresh Syndicate
 import { COMPANY_INFO } from '../data/products';
 
-export const DEALER_WHATSAPP_NUMBER = '919942915099';
+export const DEALER_WHATSAPP_NUMBER = '918946011364';
 
 /**
  * Clean phone number to digits only with country code
@@ -105,6 +105,45 @@ export function buildVisitWhatsAppUrl({
     `• *Phone:* ${customerPhone}`,
     customerEmail ? `• *Email:* ${customerEmail}` : null,
     companyName ? `• *Company:* ${companyName}` : null,
+    notes ? `• *Notes:* ${notes}` : null,
+    `--------------------------------------------`,
+    `_Sent via Naresh & Naresh Syndicate Website_`
+  ].filter(Boolean);
+
+  const text = lines.join('\n');
+  return `https://wa.me/${DEALER_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
+
+/**
+ * Build WhatsApp URL for Multi-Item Cart Enquiry
+ */
+export function buildCartEnquiryWhatsAppUrl({
+  referenceNo,
+  items = [],
+  customerName,
+  customerPhone,
+  customerEmail,
+  companyName,
+  preferredDate,
+  notes
+}) {
+  const itemLines = items.map((item, idx) =>
+    `${idx + 1}. *${item.name}*${item.model_no ? ` (${item.model_no})` : ''} — Qty: *${item.quantity}*`
+  );
+
+  const lines = [
+    `*NEW CART ENQUIRY - NARESH SYNDICATES*`,
+    `--------------------------------------------`,
+    referenceNo ? `*Enquiry Ref:* ${referenceNo}` : null,
+    `*Selected Machines (${items.length}):*`,
+    ...itemLines,
+    ``,
+    `*Customer Details:*`,
+    `• *Name:* ${customerName}`,
+    `• *Phone / WhatsApp:* ${customerPhone}`,
+    customerEmail ? `• *Email:* ${customerEmail}` : null,
+    companyName ? `• *Company / Factory:* ${companyName}` : null,
+    preferredDate ? `• *Preferred Date:* ${preferredDate}` : null,
     notes ? `• *Notes:* ${notes}` : null,
     `--------------------------------------------`,
     `_Sent via Naresh & Naresh Syndicate Website_`

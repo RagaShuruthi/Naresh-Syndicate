@@ -1,9 +1,11 @@
 import React from 'react';
-import { ArrowRight, Calendar, Package, Eye, Check, MessageSquare } from 'lucide-react';
+import { ArrowRight, Calendar, Package, Eye, Check, MessageSquare, ShoppingCart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { buildEnquiryWhatsAppUrl, openWhatsApp } from '../utils/whatsapp';
+import { useCart } from '../context/CartContext';
 
 export default function ProductCard({ product, onBookMachine, onScheduleVisit, onQuickSpecs }) {
+  const { addToCart } = useCart();
   const isAvailable = product.availability === 'Available';
   const isReserved = product.availability === 'Reserved';
 
@@ -127,10 +129,10 @@ export default function ProductCard({ product, onBookMachine, onScheduleVisit, o
               gap: '0.4rem'
             }}
             disabled={product.availability === 'Unavailable'}
-            onClick={() => onBookMachine && onBookMachine(product)}
+            onClick={() => addToCart(product, 1)}
           >
-            <Package size={15} />
-            <span>{product.availability === 'Unavailable' ? 'Currently Unavailable' : 'Book Machine / Add to Cart'}</span>
+            <ShoppingCart size={15} />
+            <span>{product.availability === 'Unavailable' ? 'Currently Unavailable' : 'Add to Cart'}</span>
           </button>
         </div>
       </div>

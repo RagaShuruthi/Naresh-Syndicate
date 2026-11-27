@@ -10,6 +10,8 @@ import ContactPage from './pages/ContactPage';
 import AdminLoginPage from './pages/AdminLoginPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import ShowroomVisitModal from './components/ShowroomVisitModal';
+import CartSidebar from './components/CartSidebar';
+import { CartProvider } from './context/CartContext';
 
 function AppLayout() {
   const location = useLocation();
@@ -22,6 +24,9 @@ function AppLayout() {
       {!isAdminRoute && (
         <Header onOpenShowroomModal={() => setGlobalVisitModalOpen(true)} />
       )}
+
+      {/* Left Sidebar Enquiry Cart */}
+      {!isAdminRoute && <CartSidebar />}
 
       {/* Main Content View */}
       <main>
@@ -53,8 +58,10 @@ function AppLayout() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AppLayout />
-    </BrowserRouter>
+    <CartProvider>
+      <BrowserRouter>
+        <AppLayout />
+      </BrowserRouter>
+    </CartProvider>
   );
 }

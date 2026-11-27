@@ -103,7 +103,7 @@ router.post('/', rateLimiter({ windowMs: 60 * 1000, max: 10, message: 'Too many 
       console.warn('[NOTIFICATION BACKGROUND ERROR]', err.message);
     });
 
-    const ownerPhone = (process.env.OWNER_PHONE || '919942915099').replace(/[^0-9]/g, '');
+    const ownerPhone = (process.env.OWNER_PHONE || '918946011364').replace(/[^0-9]/g, '');
     const waBookingText = [
       `*NEW MACHINE ORDER / CART BOOKING*`,
       `--------------------------------------------`,
