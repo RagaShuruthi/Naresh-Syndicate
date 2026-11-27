@@ -32,3 +32,15 @@ data/*.db-wal
 .env.production
 .env.development
 .env.local
+backend/.env
+
+# Python & Django
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+backend/.venv/
+backend/db.sqlite3
+backend/media/
+backend/staticfiles/
