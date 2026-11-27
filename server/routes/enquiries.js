@@ -73,7 +73,7 @@ router.post('/', rateLimiter({ windowMs: 60 * 1000, max: 15, message: 'Too many 
     // Format WhatsApp prefilled message containing customer details
     const cleanPhone = OWNER_PHONE.replace(/[^0-9]/g, '');
     const waText = [
-      `*NEW MACHINERY ENQUIRY - NARESH SYNDICATES*`,
+      `*NEW MACHINERY ENQUIRY - NARESH & NARESH SYNDICATE*`,
       `--------------------------------------------`,
       `*Ref No:* ${referenceNo}`,
       `*Customer Name:* ${enquiryRecord.name}`,

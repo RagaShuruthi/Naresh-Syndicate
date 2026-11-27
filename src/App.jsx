@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -12,6 +12,14 @@ import AdminDashboardPage from './pages/AdminDashboardPage';
 import ShowroomVisitModal from './components/ShowroomVisitModal';
 import CartSidebar from './components/CartSidebar';
 import { CartProvider } from './context/CartContext';
+
+function ScrollToTop() {
+  const { pathname, search } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname, search]);
+  return null;
+}
 
 function AppLayout() {
   const location = useLocation();
@@ -60,6 +68,7 @@ export default function App() {
   return (
     <CartProvider>
       <BrowserRouter>
+        <ScrollToTop />
         <AppLayout />
       </BrowserRouter>
     </CartProvider>

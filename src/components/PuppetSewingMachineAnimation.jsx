@@ -171,7 +171,7 @@ export default function PuppetSewingMachineAnimation({ idPrefix = 'about' }) {
         {/* Base Layer: 3D Puppet with clean transparent background */}
         <img 
           src="/assets/hero/puppet_character_transparent.png" 
-          alt="Naresh Syndicates 3D Puppet Sewing Machine" 
+          alt="Naresh & Naresh Syndicate 3D Puppet Sewing Machine" 
           className="puppet-render-img"
         />
 

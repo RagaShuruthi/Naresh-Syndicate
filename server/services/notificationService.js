@@ -311,7 +311,7 @@ Timestamp: ${enquiry.created_at || new Date().toISOString()}`;
   });
 
   // 2. Owner WhatsApp Notification with full customer details
-  const ownerWaBody = `*NEW CUSTOMER ENQUIRY - NARESH SYNDICATES*\nRef: *${enquiry.reference_no}*\nCustomer: *${enquiry.name}*\nPhone: *${enquiry.phone}*${enquiry.email ? `\nEmail: ${enquiry.email}` : ''}\nMachine: *${enquiry.machine_name || 'General'}*${enquiry.message ? `\nMessage: ${enquiry.message}` : ''}`;
+  const ownerWaBody = `*NEW CUSTOMER ENQUIRY - NARESH & NARESH SYNDICATE*\nRef: *${enquiry.reference_no}*\nCustomer: *${enquiry.name}*\nPhone: *${enquiry.phone}*${enquiry.email ? `\nEmail: ${enquiry.email}` : ''}\nMachine: *${enquiry.machine_name || 'General'}*${enquiry.message ? `\nMessage: ${enquiry.message}` : ''}`;
   await logAndDispatchNotification({
     channel: 'whatsapp',
     recipient: OWNER_PHONE,

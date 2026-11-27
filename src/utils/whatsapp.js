@@ -25,7 +25,7 @@ export function buildEnquiryWhatsAppUrl({
   message
 }) {
   const lines = [
-    `*NEW MACHINERY ENQUIRY - NARESH SYNDICATES*`,
+    `*NEW MACHINERY ENQUIRY - NARESH & NARESH SYNDICATE*`,
     `--------------------------------------------`,
     referenceNo ? `*Ref No:* ${referenceNo}` : null,
     `*Customer Name:* ${name}`,
@@ -132,7 +132,7 @@ export function buildCartEnquiryWhatsAppUrl({
   );
 
   const lines = [
-    `*NEW CART ENQUIRY - NARESH SYNDICATES*`,
+    `*NEW CART ENQUIRY - NARESH & NARESH SYNDICATE*`,
     `--------------------------------------------`,
     referenceNo ? `*Enquiry Ref:* ${referenceNo}` : null,
     `*Selected Machines (${items.length}):*`,

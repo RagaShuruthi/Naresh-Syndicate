@@ -222,7 +222,7 @@ export default function ContactPage({ onOpenShowroomModal }) {
                 </div>
               </div>
 
-              {/* Col C: Why Partner with Naresh Syndicates */}
+              {/* Col C: Why Partner with Naresh & Naresh Syndicate */}
               <div style={{ backgroundColor: '#F8FAFC', padding: '1.5rem', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
                 <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0F172A', marginBottom: '1rem' }}>
                   Industrial Supply Assurance

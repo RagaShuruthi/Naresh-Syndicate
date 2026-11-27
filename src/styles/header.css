@@ -236,16 +236,56 @@
 }
 
 @media (max-width: 768px) {
+  .main-nav-bar {
+    padding: 0.7rem 0;
+  }
+  .site-header.scrolled .main-nav-bar {
+    padding: 0.6rem 0;
+  }
+  .main-nav-inner {
+    padding: 0 0.85rem;
+    gap: 0.5rem;
+  }
+  .brand-logo-link {
+    gap: 0.55rem;
+    min-width: 0;
+    flex: 1;
+  }
+  .brand-text-block {
+    min-width: 0;
+  }
+  .header-actions {
+    gap: 0.45rem;
+    flex-shrink: 0;
+  }
   #headerEnquireBtn {
     display: none !important;
   }
   .brand-title {
-    font-size: 1.1rem;
+    font-size: 0.88rem;
+    line-height: 1.15;
   }
   .brand-subtitle {
-    font-size: 0.65rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.03em;
   }
   .brand-logo-img {
-    height: 38px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-title {
+    font-size: 0.8rem;
+  }
+  .brand-subtitle {
+    display: none;
+  }
+  #headerCartBtn {
+    padding: 0.45rem 0.65rem !important;
+  }
+  #headerCartBtn > span:first-of-type {
+    display: none;
   }
 }

@@ -45,7 +45,7 @@ export default function Header({ onOpenShowroomModal }) {
       {/* Main Navigation Bar */}
       <div className="main-nav-bar">
         <div className="container main-nav-inner">
-          {/* Logo with Exact Branding: NARESH SYNDICATES */}
+          {/* Logo with Exact Branding: NARESH & NARESH SYNDICATE */}
           <Link 
             to="/" 
             className="brand-logo-link"
@@ -53,14 +53,14 @@ export default function Header({ onOpenShowroomModal }) {
           >
             <img 
               src="/assets/logo/company-logo.png" 
-              alt="Naresh Syndicates Logo" 
+              alt="Naresh & Naresh Syndicate Logo" 
               className="brand-logo-img"
               onError={(e) => {
                 e.target.style.display = 'none';
               }}
             />
             <div className="brand-text-block">
-              <span className="brand-title">NARESH SYNDICATES</span>
+              <span className="brand-title">NARESH & NARESH SYNDICATE</span>
               <span className="brand-subtitle">Garment Machinery & Automation</span>
             </div>
           </Link>

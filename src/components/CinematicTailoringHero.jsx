@@ -123,7 +123,7 @@ export default function CinematicTailoringHero({ onExploreClick, onScheduleVisit
     <section 
       className="corporate-hero-section" 
       id="home"
-      aria-label="Naresh Syndicates Corporate Hero Section"
+      aria-label="Naresh & Naresh Syndicate Corporate Hero Section"
     >
       <div className="hero-transition-stage">
         {/* ================================================================
@@ -197,9 +197,9 @@ export default function CinematicTailoringHero({ onExploreClick, onScheduleVisit
                 <span>Industrial Garment Machinery • Established 1998</span>
               </div>
 
-              {/* 2. Large Heading: NARESH SYNDICATES */}
+              {/* 2. Large Heading: NARESH & NARESH SYNDICATE */}
               <h1 className="hero-heading clean-hero-heading">
-                NARESH SYNDICATES
+                NARESH & NARESH SYNDICATE
               </h1>
 
               {/* 3. Short Business Description */}

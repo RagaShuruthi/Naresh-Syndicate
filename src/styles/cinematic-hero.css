@@ -501,30 +501,34 @@
 
 @media (max-width: 640px) {
   .corporate-hero-section {
-    padding: 1.25rem 0.75rem 1.75rem;
-    min-height: 380px;
+    padding: 0;
+    min-height: 320px;
     height: auto;
+    max-height: none;
   }
   .hero-transition-stage {
-    min-height: 340px;
+    min-height: 320px;
   }
   .hero-native-video.seamless-native-video {
-    object-fit: cover;
+    object-fit: contain;
   }
   .hero-video-top-bar {
-    top: 0.65rem;
-    right: 0.65rem;
-    gap: 0.4rem;
+    top: auto;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    right: 0.75rem;
+    justify-content: space-between;
+    gap: 0.5rem;
   }
   .cinematic-control-badge {
-    padding: 0.35rem 0.75rem;
+    padding: 0.4rem 0.8rem;
     font-size: 0.75rem;
   }
   .clean-hero-revealed-container {
-    padding: 1.25rem 0.5rem 1.5rem;
+    padding: 1.75rem 1rem 2rem;
   }
   .clean-hero-heading {
-    font-size: 1.75rem;
+    font-size: 1.6rem;
     margin-bottom: 0.5rem;
   }
   .clean-hero-description {
